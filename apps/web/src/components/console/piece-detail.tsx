@@ -125,9 +125,9 @@ export function PieceDetail() {
           <SignatureBadge certificate={p.certificate} signature={p.signature} showExplain />
           {p.certificate && (
             <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
-              <dt className="text-muted-foreground">{tc("units.days")}</dt>
+              <dt className="text-muted-foreground">{t("daysOnLoom")}</dt>
               <dd>{p.days_on_loom ?? "—"}</dd>
-              <dt className="text-muted-foreground">Enrolled</dt>
+              <dt className="text-muted-foreground">{t("enrolled")}</dt>
               <dd>{formatDateTime(p.enrolled_at, locale)}</dd>
               <dt className="text-muted-foreground">{t("fingerprint")}</dt>
               <dd className="break-all font-mono text-[12px]">{p.certificate.fp_sha256}</dd>
@@ -173,7 +173,7 @@ export function PieceDetail() {
         ) : (
           <ol className="mt-4 space-y-0">
             {data.verifications.map((v) => (
-              <li key={v.id} className="relative grid grid-cols-[auto_1fr_auto] items-center gap-3 border-l border-hairline py-3 pl-5">
+              <li key={v.id} className="relative flex flex-wrap items-center gap-x-3 gap-y-1.5 border-l border-hairline py-3 pl-5">
                 <span
                   className={`absolute -left-[5px] top-1/2 size-2.5 -translate-y-1/2 rounded-full ${v.verdict === "authentic" ? "bg-leaf" : v.verdict === "mismatch" ? "bg-danger" : "bg-warning"}`}
                   aria-hidden
@@ -181,7 +181,7 @@ export function PieceDetail() {
                 <Link href={`/result/${v.id}`} className="hover:underline">
                   <VerdictPill verdict={v.verdict} />
                 </Link>
-                <span className="flex min-w-0 items-center gap-3">
+                <span className="order-3 flex w-full min-w-0 flex-wrap items-center gap-x-3 gap-y-1 sm:order-none sm:w-auto sm:flex-1">
                   <span className="w-24 shrink-0">
                     <HatchedBar pct={v.strength_pct} tone={v.verdict === "mismatch" ? "danger" : "leaf"} />
                   </span>
@@ -191,7 +191,7 @@ export function PieceDetail() {
                   </span>
                   {v.is_test && <span className="rounded-full bg-muted px-2 py-0.5 text-[11px]">{t("test")}</span>}
                 </span>
-                <time className="text-[12px] text-muted-foreground" dateTime={v.created_at}>
+                <time className="ml-auto text-[12px] text-muted-foreground" dateTime={v.created_at}>
                   {formatDateTime(v.created_at, locale)}
                 </time>
               </li>
