@@ -1,1 +1,166 @@
-{}
+{
+  "eyebrow": "Lab · for judges",
+  "title": "Put the matcher to the test",
+  "intro": "Every tool here runs the same pipeline as Verify: find the tag, rectify the cloth window, check photo quality, fingerprint the threads and count geometrically consistent matches. Use your own photos or generate a synthetic pair on the spot.",
+  "rateLimit": "Rate-limited to 10 requests a minute per visitor.",
+  "syntheticNote": "Synthetic results show how the pipeline behaves. They are not evidence of real-world accuracy.",
+  "seeResults": "Measured results",
+  "tabsLabel": "Lab tools",
+  "tabs": {
+    "compare": "Compare photos",
+    "regularity": "Weave regularity",
+    "synthetic": "Synthetic pair"
+  },
+  "compare": {
+    "title": "Compare two photos",
+    "lead": "Upload two photos of tagged cloth. We rectify the window in each photo, fingerprint the threads and count matches that fit one consistent geometry.",
+    "requirement": "Both photos must show the whole tag (the QR code and all four corner markers) with cloth visible through the cut-out window.",
+    "photoA": "Photo A",
+    "photoAHint": "For example, the enrolment photo",
+    "photoB": "Photo B",
+    "photoBHint": "For example, the piece at the shop",
+    "submit": "Compare photos",
+    "running": "Matching…",
+    "runningHint": "Usually takes 2–5 seconds.",
+    "needBoth": "Choose both photos to compare."
+  },
+  "drop": {
+    "choose": "Choose a photo",
+    "or": "or drop it here",
+    "formats": "JPG, PNG, WebP or HEIC",
+    "replace": "Replace",
+    "remove": "Remove {name}",
+    "previewAlt": "Preview of {name}",
+    "noPreview": "Your browser can’t preview this format, but the server can still read it.",
+    "notImage": "That file isn’t an image. Choose a JPG, PNG, WebP or HEIC photo."
+  },
+  "result": {
+    "inliers": "inliers",
+    "explain": {
+      "authentic": "Same cloth: {inliers} consistent thread matches, at or above the accept threshold of {accept}.",
+      "mismatch": "Different cloth: only {inliers} consistent thread matches, below the reject threshold of {reject}.",
+      "inconclusive": "Between the thresholds ({reject} to {accept}). Retake both photos in even light and compare again.",
+      "bad_capture": "We couldn’t compare these photos."
+    },
+    "gaugeLabel": "{inliers} inliers. Below {reject} is a mismatch, {accept} or more is authentic, in between is inconclusive.",
+    "zones": {
+      "mismatch": "Mismatch",
+      "inconclusive": "Inconclusive",
+      "authentic": "Authentic"
+    },
+    "offScale": "beyond the scale shown",
+    "strength": "Match strength",
+    "strengthHint": "Inliers ÷ T_accept, capped at 100 %. Not a probability.",
+    "thresholdsDefault": "These thresholds are placeholder defaults until a real evaluation sets them.",
+    "thresholdsSource": "Thresholds from: {source}",
+    "sameQr": "Both photos carry the same QR code ({id}) but the cloth doesn’t match. This is what a copied tag looks like.",
+    "qrIds": "QR on photo A: {a} · on photo B: {b}",
+    "noQr": "not read",
+    "stats": {
+      "title": "Match funnel",
+      "ratio": "Pass the ratio test (0.8)",
+      "gate": "Within the 60 px displacement gate",
+      "inliers": "Inliers (MAGSAC++, 4 px)",
+      "outliers": "Outliers",
+      "kpA": "Keypoints in A",
+      "kpB": "Keypoints in B",
+      "inlierRatio": "Inlier ratio"
+    },
+    "warnings": "Photo quality warnings",
+    "warningsNote": "The match still ran, but these can lower the score.",
+    "reasons": "What went wrong",
+    "reasonsNote": "Messages from the server, in English.",
+    "quality": "Quality checks",
+    "qualityOf": "Quality checks · {photo}",
+    "pass": "Pass",
+    "fail": "Fail",
+    "checks": {
+      "pixel_density": "Pixel density",
+      "perspective": "Perspective",
+      "sharpness": "Sharpness",
+      "glare": "Glare",
+      "darkness": "Darkness"
+    },
+    "valueVs": "{value} (needs {threshold})",
+    "vizTitle": "Where the threads agree",
+    "vizCaption": "Photo A’s window on the left, photo B’s on the right. Each green line joins a pair of thread features that fit one consistent geometry; at most 150 are drawn.",
+    "vizAlt": "The two rectified cloth windows side by side, with {inliers} green lines joining matching thread features",
+    "openFull": "Open full size"
+  },
+  "regularity": {
+    "title": "Weave regularity",
+    "lead": "How evenly spaced are the threads? A power loom places threads with machine regularity, so its spectrum shows a few tall, narrow peaks; hand-woven threads wander.",
+    "caveat": "This score has not been validated on real, labelled handloom and powerloom photos, so we show the measurements without calling anything hand- or machine-woven.",
+    "photo": "Photo of tagged cloth",
+    "photoHint": "The whole tag must be visible",
+    "submit": "Analyse weave",
+    "running": "Analysing…",
+    "failed": "We couldn’t analyse this photo.",
+    "fftTitle": "Frequency spectrum",
+    "fftCaption": "Log-magnitude spectrum of the cloth window (central half of the frequencies). Bright spots are repeating thread spacings; the strongest peaks are circled.",
+    "fftAlt": "Frequency spectrum of the cloth window, with the strongest peaks circled",
+    "index": "Regularity index",
+    "indexScale": "0 = irregular · 100 = very regular",
+    "indexLabel": "Regularity index {value} out of 100",
+    "noLabel": "No hand/machine label: the score is not validated.",
+    "labelValidated": "Validated label: {label}",
+    "labels": {
+      "machine_like": "Machine-like",
+      "mixed": "Mixed",
+      "hand_like": "Hand-like"
+    },
+    "metrics": {
+      "concentration": "Spectral concentration",
+      "concentrationHint": "Share of power in the 8 strongest peaks. Higher = more regular.",
+      "fwhm": "Mean peak width",
+      "fwhmHint": "Full width at half maximum, in frequency bins. Lower = sharper.",
+      "cv": "Thread-period variation",
+      "cvHint": "Coefficient of variation across 16 strips. Lower = more even.",
+      "cvH": "across",
+      "cvV": "down",
+      "period": "Thread period",
+      "periodHint": "Median spacing in the rectified window, in pixels.",
+      "warp": "warp",
+      "weft": "weft",
+      "unit": "px",
+      "bins": "bins"
+    }
+  },
+  "synthetic": {
+    "title": "Generate a synthetic pair",
+    "lead": "We weave a procedural texture, print a virtual tag on it and simulate two phone captures with random tilt, blur, lighting and noise. Then both images go through the real matcher.",
+    "choose": "Choose a scenario",
+    "kinds": {
+      "genuine": {
+        "title": "Genuine",
+        "desc": "Same cloth, captured twice."
+      },
+      "impostor": {
+        "title": "Impostor",
+        "desc": "The tag copied onto a different cloth design."
+      },
+      "same_design": {
+        "title": "Same-design impostor",
+        "desc": "Identical weave parameters, different random seed, like two cuts from the same bolt. The hardest case."
+      }
+    },
+    "expects": "Expected: {verdict}",
+    "generating": "Weaving a synthetic texture and simulating two phone captures…",
+    "generatingHint": "This takes about 3–6 seconds.",
+    "elapsed": "{seconds} s",
+    "captureA": "Capture A",
+    "captureB": "Capture B",
+    "imageAlt": "Synthetic test texture, simulated phone capture {which} (seed {seed})",
+    "expected": "Expected",
+    "actual": "Got",
+    "asExpected": "As expected",
+    "notExpected": "Not as expected",
+    "seed": "Seed {seed}",
+    "notEvidence": "Generated by the project, not photographed. Says nothing about real-world accuracy."
+  },
+  "errors": {
+    "rateLimited": "The lab allows 10 requests a minute. Please wait a minute, then try again.",
+    "offline": "Can’t reach the BunkarPrint server. It may be waking up; try again in a few seconds.",
+    "title": "That didn’t work"
+  }
+}
