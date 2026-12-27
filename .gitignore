@@ -50,3 +50,5 @@ docs/inspo/*.png
 apps/web/public/fonts/satoshi/
 # Copied from eval/ at build time
 apps/web/public/eval/
+# local CI/E2E databases
+*.db
