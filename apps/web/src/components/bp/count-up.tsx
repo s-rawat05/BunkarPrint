@@ -35,7 +35,8 @@ export function CountUp({
 
   if (value === null || value === undefined) return <span className={className}>—</span>;
   return (
-    <span ref={ref} className={className} aria-label={format(value)}>
+    <span ref={ref} className={className}>
+      <span className="sr-only">{format(value)}</span>
       <span aria-hidden>{format(reduce ? value : Number.isInteger(value) ? Math.round(shown) : shown)}</span>
     </span>
   );
