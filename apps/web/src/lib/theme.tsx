@@ -1,26 +1,40 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useSyncExternalStore } from "react";
+
 import { THEME_KEY, useLocal, writeLocal } from "@/lib/local";
 
 export type Theme = "light" | "dark";
 
+function subscribeHtmlClass(cb: () => void) {
+  const obs = new MutationObserver(cb);
+  obs.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  return () => obs.disconnect();
+}
+
+/** Whether <html> currently has the `dark` class (set before paint by the inline script). */
+function useHtmlDark(): boolean {
+  return useSyncExternalStore(
+    subscribeHtmlClass,
+    () => document.documentElement.classList.contains("dark"),
+    () => false, // server + hydration: identical markup, then corrected after hydration
+  );
+}
+
 export function useTheme(): [Theme, (t: Theme) => void] {
   const stored = useLocal(THEME_KEY);
-  const theme: Theme =
-    stored === "dark" || stored === "light"
-      ? stored
-      : typeof document !== "undefined" && document.documentElement.classList.contains("dark")
-        ? "dark"
-        : "light";
+  const htmlDark = useHtmlDark();
+  const theme: Theme = stored === "dark" || stored === "light" ? stored : htmlDark ? "dark" : "light";
   return [theme, (t) => writeLocal(THEME_KEY, t)];
 }
 
+/** Applies an explicit user choice; without one, the system preference applied before paint stays. */
 export function ThemeSync() {
-  const [theme] = useTheme();
+  const stored = useLocal(THEME_KEY);
   useEffect(() => {
-    document.documentElement.classList.toggle("dark", theme === "dark");
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#0e1712" : "#e3f0dc");
-  }, [theme]);
+    if (stored !== "dark" && stored !== "light") return;
+    document.documentElement.classList.toggle("dark", stored === "dark");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", stored === "dark" ? "#0e1712" : "#e3f0dc");
+  }, [stored]);
   return null;
 }
