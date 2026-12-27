@@ -1,0 +1,8 @@
+{
+  "T_accept": 40,
+  "T_reject": 15,
+  "source": "default",
+  "notes": {
+    "summary": "Placeholder defaults. Overwritten by eval/run_eval.py after a real evaluation on photographed swatches."
+  }
+}
