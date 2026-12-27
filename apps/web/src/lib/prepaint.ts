@@ -1,0 +1,2 @@
+// Inlined in <head> so the page never flashes the wrong theme or language before React hydrates.
+export const PRE_PAINT_SCRIPT = `(function(){try{var t=localStorage.getItem('bp.theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark')}if(localStorage.getItem('bp.locale')==='hi'){document.documentElement.lang='hi'}}catch(e){}})();`;
