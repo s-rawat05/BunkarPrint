@@ -1,0 +1,46 @@
+name: Deploy API to Hugging Face Spaces
+
+# Mirrors services/api into a Docker Space on every push to main that touches the API.
+# One-time setup (repository settings → Secrets and variables → Actions):
+#   secret   HF_TOKEN  — a Hugging Face token with write access
+#   variable HF_SPACE  — e.g. your-hf-username/bunkarprint-api
+on:
+  push:
+    branches: [main]
+    paths: ["services/api/**", "deploy/hf-space/**", ".github/workflows/deploy-api.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-api
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    if: ${{ vars.HF_SPACE != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Stage the Space
+        run: |
+          mkdir -p /tmp/space
+          rsync -a --exclude '.venv' --exclude 'tests' --exclude '.localdata' --exclude '__pycache__' --exclude '*.pyc' services/api/ /tmp/space/
+          cp deploy/hf-space/README.md /tmp/space/README.md
+      - name: Push to the Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_SPACE: ${{ vars.HF_SPACE }}
+        run: |
+          pip install --quiet "huggingface_hub>=0.25"
+          python - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+          api = HfApi(token=os.environ["HF_TOKEN"])
+          space = os.environ["HF_SPACE"]
+          api.create_repo(space, repo_type="space", space_sdk="docker", exist_ok=True)
+          api.upload_folder(folder_path="/tmp/space", repo_id=space, repo_type="space",
+                            commit_message=f"Deploy {os.environ.get('GITHUB_SHA', '')[:7]} from GitHub", delete_patterns=["*"])
+          print(f"Deployed to https://huggingface.co/spaces/{space}")
+          PY
