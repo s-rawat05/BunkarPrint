@@ -56,6 +56,13 @@ verification slow.
 
 ## 3. Web on Vercel
 
+> **Done:** project `bunkarprint` (team PRIME ERA) is linked to this repo with root directory `apps/web`,
+> framework Next.js, Node 22, and deploys every push to `main` to <https://bunkarprint.vercel.app>.
+> Preview deployments are behind Vercel Authentication; production is public. What remains is step 2
+> below, then setting `NEXT_PUBLIC_API_URL` (and optionally `NEXT_PUBLIC_SIGNING_PUBLIC_KEY`) and
+> redeploying. Use `https://bunkarprint.vercel.app` as `PUBLIC_APP_URL` and `CORS_ORIGINS` on the API.
+
+
 1. **Add New → Project →** import `s-rawat05/BunkarPrint`. **Root directory: `apps/web`**. The framework
    is detected as Next.js.
 2. Environment variables (Production and Preview):

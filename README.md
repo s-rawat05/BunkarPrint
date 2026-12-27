@@ -12,8 +12,8 @@ doesn't match, and every copy that is tried gets logged.
 
 | | |
 |---|---|
-| **Live app** | _set after deployment — see [docs/DEPLOY.md](docs/DEPLOY.md)_ |
-| **API docs (OpenAPI)** | _`<api-url>/docs` after deployment_ |
+| **Live app** | <https://bunkarprint.vercel.app> (web app live; verification goes live once the API is deployed — see [docs/DEPLOY.md](docs/DEPLOY.md)) |
+| **API docs (OpenAPI)** | _`<api-url>/docs` once the API is deployed_ |
 | **Demo video script** | [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) |
 | **Abstract** | [docs/ABSTRACT.md](docs/ABSTRACT.md) · [PDF](docs/ABSTRACT.pdf) |
 
