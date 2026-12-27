@@ -15,7 +15,7 @@ from app.db import Base, UTCDateTime, utcnow
 JSONType = JSON().with_variant(JSONB(), "postgresql")
 
 
-class ProductType(str, enum.Enum):
+class ProductType(enum.StrEnum):
     saree = "saree"
     dupatta = "dupatta"
     fabric = "fabric"
@@ -24,20 +24,20 @@ class ProductType(str, enum.Enum):
     other = "other"
 
 
-class LoomType(str, enum.Enum):
+class LoomType(enum.StrEnum):
     handloom = "handloom"
     powerloom = "powerloom"
     unknown = "unknown"
 
 
-class PieceStatus(str, enum.Enum):
+class PieceStatus(enum.StrEnum):
     draft = "draft"
     active = "active"
     flagged = "flagged"
     revoked = "revoked"
 
 
-class Verdict(str, enum.Enum):
+class Verdict(enum.StrEnum):
     authentic = "authentic"
     inconclusive = "inconclusive"
     mismatch = "mismatch"
