@@ -207,6 +207,9 @@
     background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.55), transparent);
     animation: var(--animate-shimmer);
   }
+  .dark .skeleton::after {
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.07), transparent);
+  }
   .num {
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.02em;
@@ -230,5 +233,22 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Printing a certificate: only the certificate card is visible. */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    box-shadow: none !important;
   }
 }
