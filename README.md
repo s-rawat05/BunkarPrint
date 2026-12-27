@@ -197,10 +197,10 @@ Threats and mitigations in detail: [docs/METHOD.md#threat-model](docs/METHOD.md#
 
 | Name | Role |
 |---|---|
-| _Team member 1_ | _role_ |
-| _Team member 2_ | _role_ |
-| _Team member 3_ | _role_ |
-| _Team member 4_ | _role_ |
+| Sahil Rawat | Architecture |
+| Ayush Mahara | Research |
+| Piyush Negi | Backend  |
+| Udit Joshi | Deployment |
 
 ## AI assistance
 
