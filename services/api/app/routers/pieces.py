@@ -7,6 +7,7 @@ import uuid
 from fastapi import APIRouter, Depends, File, HTTPException, Request, UploadFile
 from sqlalchemy.orm import Session
 
+from app.config import load_thresholds
 from app.db import get_db, utcnow
 from app.ids import new_piece_id
 from app.models import Cooperative, EnrollmentCapture, Piece, PieceStatus, Weaver
@@ -23,16 +24,22 @@ router = APIRouter(prefix="/pieces", tags=["cooperative"])
 @router.post("", status_code=201)
 def create_piece(body: PieceCreate, request: Request, coop: Cooperative = Depends(require_coop),
                  db: Session = Depends(get_db)) -> dict:
-    """Create a draft piece. Print its tag, attach it, then upload three captures."""
+    """Create a draft piece. Print its tag (or pass the ID of a pre-printed tag), attach it, then upload
+    three captures."""
     weaver = db.get(Weaver, body.weaver_id)
     if weaver is None or weaver.cooperative_id != coop.id:
         raise HTTPException(404, "Weaver not found in your cooperative")
-    for _ in range(10):
-        pid = new_piece_id()
-        if db.get(Piece, pid) is None:
-            break
-    else:  # pragma: no cover - 30-bit space
-        raise HTTPException(503, "Could not allocate a piece ID")
+    if body.id:
+        pid = body.id
+        if db.get(Piece, pid) is not None:
+            raise HTTPException(409, f"{pid} is already registered")
+    else:
+        for _ in range(10):
+            pid = new_piece_id()
+            if db.get(Piece, pid) is None:
+                break
+        else:  # pragma: no cover - 30-bit space
+            raise HTTPException(503, "Could not allocate a piece ID")
     piece = Piece(id=pid, weaver_id=weaver.id, title=body.title, product_type=body.product_type, motif=body.motif,
                   yarn=body.yarn, loom_type=body.loom_type, days_on_loom=body.days_on_loom,
                   status=PieceStatus.draft, is_demo=coop.is_demo, is_test=is_test_request(request),
@@ -86,6 +93,4 @@ def set_status(piece_id: str, body: StatusUpdate, coop: Cooperative = Depends(re
         raise HTTPException(409, "Finalise the piece first")
     piece.status = PieceStatus(body.status)
     db.commit()
-    from app.config import load_thresholds
-
     return {"piece": public_piece(db, get_storage(), piece), "summary": piece_summary(db, piece, load_thresholds())}

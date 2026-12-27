@@ -508,6 +508,8 @@ def stats(db: Session) -> dict:
                                                                     Piece.is_demo.is_(True))) or 0
     counts = dict(db.execute(select(Verification.verdict, func.count()).where(Verification.is_test.is_(False))
                              .group_by(Verification.verdict)).all())
+    sample_verifs = db.scalar(select(func.count(Verification.id)).join(Piece, Piece.id == Verification.piece_id)
+                              .where(Verification.is_test.is_(False), Piece.is_demo.is_(True))) or 0
     auth = counts.get(Verdict.authentic, 0)
     mism = counts.get(Verdict.mismatch, 0)
     inc = counts.get(Verdict.inconclusive, 0)
@@ -519,7 +521,7 @@ def stats(db: Session) -> dict:
         "pieces": pieces, "pieces_sample": sample,
         "cooperatives": db.scalar(select(func.count(Cooperative.id))) or 0,
         "weavers": db.scalar(select(func.count(Weaver.id))) or 0,
-        "verifications": sum(counts.values()), "authentic": auth,
+        "verifications": sum(counts.values()), "verifications_sample": sample_verifs, "authentic": auth,
         "authentic_rate": round(auth / denom, 4) if denom else None,
         "mismatches": mism, "clone_alerts": clone, "flagged_pieces": flagged, "updated_at": utcnow(),
     }

@@ -8,6 +8,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.config import load_thresholds
 from app.db import get_db, utcnow
 from app.models import Alert, Cooperative, Piece, Weaver
 from app.schemas import CooperativeCreate, WeaverCreate, WeaverOut
@@ -49,8 +50,6 @@ def get_dashboard(coop: Cooperative = Depends(require_coop), db: Session = Depen
 
 @router.get("/coop/pieces")
 def list_pieces(coop: Cooperative = Depends(require_coop), db: Session = Depends(get_db)) -> list[dict]:
-    from app.config import load_thresholds
-
     t = load_thresholds()
     pieces = db.scalars(select(Piece).join(Weaver).where(Weaver.cooperative_id == coop.id)
                         .order_by(Piece.created_at.desc()))

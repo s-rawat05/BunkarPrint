@@ -313,3 +313,12 @@ def test_verify_rate_limit(client):
              for _ in range(21)]
     assert codes[:20] == [200] * 20 and codes[20] == 429
     limiter.reset()
+
+
+def test_register_with_preprinted_tag_id(client, coop):
+    body = {"id": "BP-PRE111", "weaver_id": coop["weaver_id"], "title": "Pre-printed", "product_type": "dupatta"}
+    r = client.post("/api/v1/pieces", json=body, headers=coop["headers"])
+    assert r.status_code == 201 and r.json()["id"] == "BP-PRE111"
+    assert client.post("/api/v1/pieces", json=body, headers=coop["headers"]).status_code == 409
+    bad = {**body, "id": "BP-ILLEGAL"}
+    assert client.post("/api/v1/pieces", json=bad, headers=coop["headers"]).status_code == 422

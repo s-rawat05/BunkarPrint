@@ -28,6 +28,8 @@ class WeaverCreate(BaseModel):
 
 
 class PieceCreate(BaseModel):
+    id: str | None = Field(default=None, pattern=r"^BP-[0-9A-HJKMNP-TV-Z]{6}$",
+                           description="Optional: the ID printed on a pre-made tag sheet. Omit to get a new one.")
     weaver_id: uuid.UUID
     title: str = Field(min_length=1, max_length=200)
     product_type: ProductType
@@ -137,6 +139,7 @@ class Stats(BaseModel):
     cooperatives: int
     weavers: int
     verifications: int
+    verifications_sample: int = Field(description="How many of `verifications` were on demo/sample pieces")
     authentic: int
     authentic_rate: float | None = Field(description="authentic ÷ (authentic + mismatch + inconclusive)")
     mismatches: int
