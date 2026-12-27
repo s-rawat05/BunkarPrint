@@ -77,7 +77,9 @@ def load_private_key(b64: str) -> Ed25519PrivateKey:
     return Ed25519PrivateKey.from_private_bytes(raw)
 
 
-_DEV_KEY_FILE = Path(".localdata/dev_signing_key")
+def _dev_key_file() -> Path:
+    """Development key lives next to local storage (writable in the container too)."""
+    return Path(get_settings().local_storage_dir).resolve().parent / "dev_signing_key"
 
 
 @lru_cache
@@ -88,12 +90,13 @@ def get_private_key() -> Ed25519PrivateKey:
     if s.environment == "production":
         raise RuntimeError("SIGNING_PRIVATE_KEY is required in production")
     # Development only: a persistent local key so certificates survive restarts.
-    if _DEV_KEY_FILE.is_file():
-        return load_private_key(_DEV_KEY_FILE.read_text())
+    key_file = _dev_key_file()
+    if key_file.is_file():
+        return load_private_key(key_file.read_text())
     priv, _ = generate_private_key_b64()
-    _DEV_KEY_FILE.parent.mkdir(parents=True, exist_ok=True)
-    _DEV_KEY_FILE.write_text(priv)
-    log.warning("SIGNING_PRIVATE_KEY not set: generated a development key at %s", _DEV_KEY_FILE)
+    key_file.parent.mkdir(parents=True, exist_ok=True)
+    key_file.write_text(priv)
+    log.warning("SIGNING_PRIVATE_KEY not set: generated a development key at %s", key_file)
     return load_private_key(priv)
 
 
