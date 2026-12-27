@@ -91,8 +91,12 @@ def get_private_key() -> Ed25519PrivateKey:
         raise RuntimeError("SIGNING_PRIVATE_KEY is required in production")
     # Development only: a persistent local key so certificates survive restarts.
     key_file = _dev_key_file()
-    if key_file.is_file():
-        return load_private_key(key_file.read_text())
+    legacy = Path(".localdata/dev_signing_key")  # location used by earlier versions
+    for candidate in (key_file, legacy):
+        if candidate.is_file():
+            if candidate != key_file:
+                log.warning("using the existing development key at %s", candidate)
+            return load_private_key(candidate.read_text())
     priv, _ = generate_private_key_b64()
     key_file.parent.mkdir(parents=True, exist_ok=True)
     key_file.write_text(priv)
