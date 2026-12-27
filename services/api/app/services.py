@@ -540,6 +540,7 @@ def piece_summary(db: Session, p: Piece, t: Thresholds) -> dict:
         "id": p.id, "title": p.title, "status": p.status, "product_type": p.product_type, "is_demo": p.is_demo,
         "weaver_name": p.weaver.display_name, "weaver_cluster": p.weaver.cluster, "sample_profile": p.weaver.is_demo,
         "verifications": int(n), "captures": len(p.captures), "days_on_loom": p.days_on_loom,
+        "keypoints": int(round(sum(c.n_keypoints for c in p.captures) / len(p.captures))) if p.captures else None,
         "last_verdict": last.verdict.value if last else None,
         "last_inliers": last.inliers if last else None,
         "last_strength_pct": match_strength(last.inliers, t) if last else None,
@@ -555,15 +556,16 @@ def dashboard(db: Session, storage: Storage, coop: Cooperative) -> dict:
     day_start = now_ist.replace(hour=0, minute=0, second=0, microsecond=0)
     since_30d = now_ist - timedelta(days=30)
     hourly = [{"hour": h, "total": 0, "authentic": 0, "mismatch": 0, "other": 0} for h in range(24)]
+    quarters = [{"slot": q, "total": 0, "authentic": 0, "mismatch": 0, "other": 0} for q in range(96)]
     todays = db.execute(select(Verification.verdict, Verification.created_at)
                         .where(Verification.piece_id.in_(ids), Verification.is_test.is_(False),
                                Verification.created_at >= day_start)).all() if ids else []
     for verdict, created in todays:
-        h = created.astimezone(IST).hour
-        slot = hourly[h]
-        slot["total"] += 1
+        local = created.astimezone(IST)
         key = verdict.value if verdict.value in ("authentic", "mismatch") else "other"
-        slot[key] += 1
+        for slot in (hourly[local.hour], quarters[local.hour * 4 + local.minute // 15]):
+            slot["total"] += 1
+            slot[key] += 1
     month = dict(db.execute(select(Verification.verdict, func.count())
                             .where(Verification.piece_id.in_(ids), Verification.is_test.is_(False),
                                    Verification.created_at >= since_30d).group_by(Verification.verdict)).all()) if ids else {}
@@ -601,7 +603,9 @@ def dashboard(db: Session, storage: Storage, coop: Cooperative) -> dict:
         },
         "thresholds": thresholds_dict(t),
         "hourly": hourly,
+        "quarters": quarters,
         "now_hour": now_ist.hour,
+        "now_minute": now_ist.minute,
         "timezone": "Asia/Kolkata",
         "recent_pieces": [piece_summary(db, p, t) for p in pieces[:12]],
         "alerts": [alert_out(al, titles.get(al.piece_id)) for al in alerts],

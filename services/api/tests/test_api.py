@@ -214,7 +214,9 @@ def test_full_enroll_verify_and_clone_radar(client, coop, photos, monkeypatch):
     dash = client.get("/api/v1/coop/dashboard", headers=coop["headers"]).json()
     assert dash["metrics"]["clone_alerts_open"] == 1
     assert dash["metrics"]["verifications_today"] >= 4
-    assert len(dash["hourly"]) == 24
+    assert len(dash["hourly"]) == 24 and len(dash["quarters"]) == 96
+    assert sum(q["total"] for q in dash["quarters"]) == dash["metrics"]["verifications_today"]
+    assert dash["recent_pieces"][0]["keypoints"] > 500
     assert dash["hero"]["piece_id"] == PID and dash["hero"]["keypoints"] > 500
     alert_id = dash["alerts"][0]["id"]
     detail = client.get(f"/api/v1/coop/pieces/{PID}", headers=coop["headers"]).json()
