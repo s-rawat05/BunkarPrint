@@ -45,3 +45,6 @@ services/api/.localdata/
 docs/inspo/*.mp4
 docs/inspo/*.jpg
 docs/inspo/*.png
+
+# Fonts fetched at build time from Fontshare (licence: ITF Free Font License)
+apps/web/public/fonts/satoshi/
