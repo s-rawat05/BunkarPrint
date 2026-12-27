@@ -1,0 +1,52 @@
+# Full local stack: Postgres + API + web.  `docker compose up --build`, then open http://localhost:3000
+# Seed demo data:  python scripts/seed_demo.py --api http://localhost:8000 --admin-key dev-admin-key
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: bunkar
+      POSTGRES_PASSWORD: bunkar
+      POSTGRES_DB: bunkarprint
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bunkar -d bunkarprint"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  api:
+    build: ./services/api
+    environment:
+      DATABASE_URL: postgresql://bunkar:bunkar@db:5432/bunkarprint
+      ENVIRONMENT: development
+      STORAGE_BACKEND: local
+      ADMIN_BOOTSTRAP_KEY: ${ADMIN_BOOTSTRAP_KEY:-dev-admin-key}
+      SIGNING_PRIVATE_KEY: ${SIGNING_PRIVATE_KEY:-}
+      CORS_ORIGINS: http://localhost:3000
+      PUBLIC_APP_URL: http://localhost:3000
+      PUBLIC_API_URL: http://localhost:8000
+      IP_HASH_SALT: ${IP_HASH_SALT:-local-dev-salt}
+    ports:
+      - "8000:7860"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - apidata:/home/user/data
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000
+        NEXT_PUBLIC_SIGNING_PUBLIC_KEY: ${NEXT_PUBLIC_SIGNING_PUBLIC_KEY:-}
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
+  apidata:
