@@ -46,7 +46,10 @@ export const COOP_KEY = "bp.coopKey";
 export const LOCALE_KEY = "bp.locale";
 export const THEME_KEY = "bp.theme";
 
+// Setters are module-level so their identity is stable across renders (they are used in effect deps).
+const setCoopKey = (k: string | null) => writeLocal(COOP_KEY, k);
+
 export function useCoopKey(): [string | null, (k: string | null) => void] {
   const v = useLocal(COOP_KEY);
-  return [v, (k) => writeLocal(COOP_KEY, k)];
+  return [v, setCoopKey];
 }

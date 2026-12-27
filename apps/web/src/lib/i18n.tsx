@@ -38,10 +38,12 @@ function deepMerge(base: Messages, over: Messages): Messages {
 const hi = deepMerge(en, hiOnly);
 export const MESSAGES: Record<Locale, Messages> = { en, hi };
 
+const setLocale = (l: Locale) => writeLocal(LOCALE_KEY, l);
+
 export function useLocaleChoice(): [Locale, (l: Locale) => void] {
   const stored = useLocal(LOCALE_KEY);
   const locale: Locale = stored === "hi" ? "hi" : "en";
-  return [locale, (l) => writeLocal(LOCALE_KEY, l)];
+  return [locale, setLocale];
 }
 
 export function I18nProvider({ children }: { children: ReactNode }) {

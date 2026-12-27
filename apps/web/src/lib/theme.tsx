@@ -21,11 +21,13 @@ function useHtmlDark(): boolean {
   );
 }
 
+const setTheme = (t: Theme) => writeLocal(THEME_KEY, t);
+
 export function useTheme(): [Theme, (t: Theme) => void] {
   const stored = useLocal(THEME_KEY);
   const htmlDark = useHtmlDark();
   const theme: Theme = stored === "dark" || stored === "light" ? stored : htmlDark ? "dark" : "light";
-  return [theme, (t) => writeLocal(THEME_KEY, t)];
+  return [theme, setTheme];
 }
 
 /** Applies an explicit user choice; without one, the system preference applied before paint stays. */
