@@ -141,19 +141,19 @@
         "body": "Fingerprints sheets of paper from their texture using a commodity camera."
       },
       "patent": {
-        "title": "US Patent 11,210,495",
-        "meta": "United States patent",
-        "body": "Authentication of objects, including clothing, from their micro-texture."
+        "title": "Systems, methods and computer-accessible mediums for authentication and verification of physical objects",
+        "meta": "New York University · US 11,210,495 B2 · 2021",
+        "body": "Patented authentication of physical objects from their microscopic textures; it lists the luxury clothing industry among its applications."
       },
       "survey": {
-        "title": "Survey · arXiv:1910.08993",
-        "meta": "arXiv preprint",
-        "body": "Notes that smartphone capture is inconsistent under ambient light. That is one of our main risks too."
+        "title": "Identity Document and banknote security forensics: a survey",
+        "meta": "Berenguel Centeno et al. · arXiv:1910.08993 · 2019",
+        "body": "Notes that smartphone cameras struggle to capture consistent images “due to the uncontrolled nature of the ambient light”. That is one of our main risks too."
       },
       "silk": {
-        "title": "Silk as an optical physical unclonable function (PUF)",
+        "title": "Revisiting silk: a lens-free optical physical unclonable function",
         "meta": "Nature Communications · 2022",
-        "body": "Shows that natural silk can act as an optical physical unclonable function."
+        "body": "Kim et al. show that randomly distributed silk fibres diffract light into unique spot patterns that act as an unclonable fingerprint, read without a lens or a coherent light source."
       }
     },
     "oursTitle": "What we add",

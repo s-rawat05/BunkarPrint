@@ -14,10 +14,12 @@ none of these is an official statistic.
 
 ## Prior art (cited honestly in METHOD.md and JURY_QA.md)
 
-- Toreini, E. et al. (2017). *Texture to the Rescue: Practical Paper Fingerprinting based on Texture Patterns*. ACM TOPS. — https://eprints.whiterose.ac.uk/id/eprint/116192/
-- US Patent 11,210,495 — micro-texture authentication of objects including clothing. — https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11210495
-- Survey noting smartphone capture is inconsistent under ambient light. — https://arxiv.org/pdf/1910.08993
-- Silk as an optical physical unclonable function (Nature Communications, 2022). — https://www.nature.com/articles/s41467-021-27278-5
+- Toreini, E., Shahandashti, S. F., Hao, F. (2017). *Texture to the Rescue: Practical Paper Fingerprinting based on Texture Patterns*. ACM TOPS. Captures light passing through paper with "a commodity camera". — https://eprints.whiterose.ac.uk/id/eprint/116192/
+- New York University, *Systems, methods and computer-accessible mediums for authentication and verification of physical objects*, US 11,210,495 B2, granted 28 Dec 2021 — measures "microscopic textures"; lists the "luxury clothing industry" among applications. — https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11210495
+- Berenguel Centeno, A. et al. (2019). *Identity Document and banknote security forensics: a survey*. arXiv:1910.08993.
+  In its section on substrate (paper) fingerprinting: "Smartphone cameras have not a substantial success in obtaining
+  consistent appearance images due to the uncontrolled nature of the ambient light." — https://arxiv.org/pdf/1910.08993
+- Kim, M. S. et al. (2022). *Revisiting silk: a lens-free optical physical unclonable function*. Nature Communications. Randomly distributed silk fibres diffract light into unique spot patterns (no objective lens or coherent source needed). — https://www.nature.com/articles/s41467-021-27278-5
 
 Our contribution is **not** inventing texture fingerprinting. It is a phone-only workflow for GI
 handloom, copied-tag (clone) detection, Clone Radar and an experimental weave-regularity score.
