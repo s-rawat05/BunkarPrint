@@ -1,4 +1,6 @@
-# False positives: the generic-api-key rule matches the type annotation `key: Ed25519PrivateKey | None`
-# (no secret value). Reviewed 27 Dec 2026.
+# Reviewed false positives (27 Dec 2026). The generic-api-key rule matches Python type annotations of an
+# Ed25519 private-key *parameter* in signing.py, and an earlier version of this comment that quoted them.
+# None of them contains a secret value.
 45c52f17fd618f66226fffb087d1af75d7346893:services/api/app/crypto/signing.py:generic-api-key:100
 45c52f17fd618f66226fffb087d1af75d7346893:services/api/app/crypto/signing.py:generic-api-key:119
+3fc4943b9162c65d1db5266ced7d51c3fa408c13:.gitleaksignore:generic-api-key:1
