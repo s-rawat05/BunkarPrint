@@ -40,7 +40,7 @@ export function SignatureBadge({
 }) {
   const t = useTranslations("common.signature");
   const state = useSignatureCheck(certificate, signature);
-  const base = "inline-flex items-center gap-2 rounded-2xl border px-3.5 py-2.5 text-sm font-medium";
+  const base = "inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-2xl border px-3.5 py-2.5 text-sm font-medium";
   let body;
   if (state === "checking") {
     body = (
@@ -65,7 +65,7 @@ export function SignatureBadge({
     );
   } else {
     body = (
-      <span className={cn(base, "border-danger/40 bg-danger/10 text-danger")} role="alert" data-testid="signature-invalid">
+      <span className={cn(base, "border-danger/40 bg-danger/10 text-[#b4232a] dark:text-[#ff8589]")} role="alert" data-testid="signature-invalid">
         <ShieldAlert className="size-4" aria-hidden /> {t("invalid")}
       </span>
     );

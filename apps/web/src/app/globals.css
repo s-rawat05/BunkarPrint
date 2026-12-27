@@ -58,7 +58,7 @@
   /* BunkarPrint palette */
   --color-ink: var(--ink);
   --color-leaf: #6ba34a;
-  --color-leaf-deep: #4f8a35;
+  --color-leaf-deep: #3a6b25; /* ≥ 4.5:1 for small text on glass */
   --color-lime: #b4ec51;
   --color-lime-2: #7ed957;
   --color-danger: #e5484d;
