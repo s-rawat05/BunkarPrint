@@ -93,7 +93,7 @@ export function PieceCard({ piece, index, highlight, onChanged }: { piece: Piece
       </div>
       <div className="mt-3 flex items-baseline gap-1.5">
         <span className="num text-[32px] font-medium leading-none">{formatInt(piece.verifications)}</span>
-        <span className="text-[13px] text-muted-foreground">{t("verifications")}</span>
+        <span className="text-[13px] text-muted-foreground">{t("verifications", { count: piece.verifications })}</span>
         {!isDraft && !active && <StatusBadge status={piece.status} className="ml-auto" />}
       </div>
       <div className="mt-3 flex items-center gap-3">

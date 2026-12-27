@@ -67,7 +67,7 @@
     "recent": "हाल के कपड़े",
     "registerPiece": "कपड़ा पंजीकृत करें",
     "viewAll": "सब देखें",
-    "verifications": "जाँचें",
+    "verifications": "{count, plural, one {जाँच} other {जाँचें}}",
     "matchStrength": "पिछले मिलान की मज़बूती",
     "noMatchYet": "अभी जाँच नहीं हुई",
     "toggleActive": "सक्रिय — चेतावनी या रद्द करने के लिए दबाएँ",
@@ -97,7 +97,8 @@
     "colStatus": "स्थिति",
     "colChecks": "जाँचें",
     "colLast": "पिछला नतीजा",
-    "colEnrolled": "पंजीकरण"
+    "colEnrolled": "पंजीकरण",
+    "checks": "{count, plural, one {जाँच} other {जाँचें}}"
   },
   "piece": {
     "back": "सभी कपड़े",
@@ -119,7 +120,9 @@
     "sharpness": "शार्पनेस {value}",
     "city": "{city}",
     "unknownCity": "शहर नहीं बताया",
-    "draftNote": "यह कपड़ा अभी ड्राफ़्ट है — पंजीकरण में इसकी फ़ोटो पूरी करें।"
+    "draftNote": "यह कपड़ा अभी ड्राफ़्ट है — पंजीकरण में इसकी फ़ोटो पूरी करें।",
+    "daysOnLoom": "करघे पर दिन",
+    "enrolled": "पंजीकरण"
   },
   "alerts": {
     "title": "क्लोन रडार",

@@ -97,7 +97,7 @@ export function PiecesList() {
                   </span>
                   <span className="num text-[15px] md:text-base">
                     {formatInt(p.verifications)}
-                    <span className="ml-1 text-[12px] text-muted-foreground md:hidden">{t("colChecks").toLowerCase()}</span>
+                    <span className="ml-1 text-[12px] text-muted-foreground md:hidden">{t("checks", { count: p.verifications })}</span>
                   </span>
                   <span className="flex items-center gap-2">
                     {p.last_verdict ? <VerdictPill verdict={p.last_verdict} /> : <span className="text-[12px] text-muted-foreground">—</span>}

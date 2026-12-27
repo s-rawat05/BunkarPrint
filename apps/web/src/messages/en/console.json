@@ -1,5 +1,7 @@
 {
-  "meta": { "title": "Cooperative console" },
+  "meta": {
+    "title": "Cooperative console"
+  },
   "login": {
     "title": "Cooperative console",
     "subtitle": "Register pieces, print tags and watch Clone Radar. Paste the cooperative key you were given.",
@@ -24,7 +26,11 @@
   },
   "topbar": {
     "search": "Search pieces, weavers, alerts",
-    "searchHints": ["BP-7K3Q9X", "Madanpura", "tag cloned"],
+    "searchHints": [
+      "BP-7K3Q9X",
+      "Madanpura",
+      "tag cloned"
+    ],
     "voice": "Search by voice",
     "listening": "Listening…",
     "verifyPiece": "Verify piece",
@@ -61,7 +67,7 @@
     "recent": "Recent pieces",
     "registerPiece": "Register piece",
     "viewAll": "View all",
-    "verifications": "verifications",
+    "verifications": "{count, plural, one {verification} other {verifications}}",
     "matchStrength": "Last match strength",
     "noMatchYet": "Not verified yet",
     "toggleActive": "Active — click to flag or revoke",
@@ -91,7 +97,8 @@
     "colStatus": "Status",
     "colChecks": "Checks",
     "colLast": "Last result",
-    "colEnrolled": "Enrolled"
+    "colEnrolled": "Enrolled",
+    "checks": "{count, plural, one {check} other {checks}}"
   },
   "piece": {
     "back": "All pieces",
@@ -113,7 +120,9 @@
     "sharpness": "sharpness {value}",
     "city": "{city}",
     "unknownCity": "city not given",
-    "draftNote": "This piece is still a draft — finish its captures in Register."
+    "draftNote": "This piece is still a draft — finish its captures in Register.",
+    "daysOnLoom": "Days on the loom",
+    "enrolled": "Enrolled"
   },
   "alerts": {
     "title": "Clone Radar",
@@ -131,7 +140,13 @@
   "register": {
     "title": "Register a piece",
     "subtitle": "Five steps: weaver, details, print the tag, three photos, then the signed certificate.",
-    "steps": ["Weaver", "Details", "Print tag", "Captures", "Certificate"],
+    "steps": [
+      "Weaver",
+      "Details",
+      "Print tag",
+      "Captures",
+      "Certificate"
+    ],
     "next": "Continue",
     "back": "Back",
     "weaver": {
@@ -186,7 +201,12 @@
     "finalize": {
       "button": "Create signed certificate",
       "working": "Fingerprinting and signing…",
-      "stages": ["Comparing captures pairwise", "Hashing the fingerprint", "Signing with Ed25519", "Activating the piece"],
+      "stages": [
+        "Comparing captures pairwise",
+        "Hashing the fingerprint",
+        "Signing with Ed25519",
+        "Activating the piece"
+      ],
       "failed": "These photos don't agree with each other.",
       "retake": "Retake the highlighted photo",
       "done": "Certificate issued",
