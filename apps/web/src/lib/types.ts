@@ -188,6 +188,7 @@ export interface PieceSummary {
   verifications: number;
   captures: number;
   days_on_loom: number | null;
+  keypoints: number | null;
   last_verdict: Verdict | null;
   last_inliers: number | null;
   last_strength_pct: number | null;
@@ -217,7 +218,9 @@ export interface Dashboard {
   };
   thresholds: Thresholds;
   hourly: HourSlot[];
+  quarters: (Omit<HourSlot, "hour"> & { slot: number })[];
   now_hour: number;
+  now_minute: number;
   timezone: string;
   recent_pieces: PieceSummary[];
   alerts: AlertOut[];
