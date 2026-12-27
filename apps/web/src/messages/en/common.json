@@ -1,0 +1,94 @@
+{
+  "brand": "BunkarPrint",
+  "tagline": "Every handwoven piece already has a fingerprint.",
+  "nav": {
+    "home": "Home",
+    "verify": "Verify",
+    "lab": "Lab",
+    "about": "Method & results",
+    "console": "Cooperative console",
+    "skip": "Skip to content"
+  },
+  "actions": {
+    "verifyPiece": "Verify a piece",
+    "tryLab": "Try the lab",
+    "retry": "Try again",
+    "back": "Back",
+    "close": "Close",
+    "share": "Share",
+    "copied": "Link copied",
+    "download": "Download",
+    "print": "Print",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "loading": "Loading…",
+    "seeWhy": "See why"
+  },
+  "toggle": {
+    "language": "Language",
+    "switchToHindi": "हिंदी में देखें",
+    "switchToEnglish": "View in English",
+    "theme": "Theme",
+    "dark": "Dark mode",
+    "light": "Light mode"
+  },
+  "badges": {
+    "sample": "Sample data",
+    "sampleProfile": "Sample profile",
+    "synthetic": "Synthetic test texture",
+    "experimental": "Experimental — not validated",
+    "notMeasured": "Not yet measured"
+  },
+  "verdict": {
+    "authentic": "Authentic",
+    "mismatch": "Mismatch",
+    "inconclusive": "Inconclusive",
+    "no_record": "No record",
+    "bad_capture": "Retake photo"
+  },
+  "status": {
+    "draft": "Draft",
+    "active": "Active",
+    "flagged": "Flagged",
+    "revoked": "Revoked"
+  },
+  "product": {
+    "saree": "Saree",
+    "dupatta": "Dupatta",
+    "fabric": "Fabric",
+    "carpet": "Carpet",
+    "chikankari": "Chikankari",
+    "other": "Other"
+  },
+  "loom": {
+    "handloom": "Handloom",
+    "powerloom": "Powerloom",
+    "unknown": "Unknown"
+  },
+  "signature": {
+    "checking": "Checking signature in your browser…",
+    "valid": "Signature verified in your browser",
+    "invalid": "Signature invalid — this certificate was altered",
+    "missing": "No certificate",
+    "explain": "The certificate proves who registered this piece. The cloth match proves this is that piece.",
+    "keyFromBuild": "Public key built into this app",
+    "keyFromApi": "Public key fetched from the API"
+  },
+  "errors": {
+    "generic": "Something went wrong.",
+    "offline": "Can't reach the server. It may be waking up — try again in a few seconds.",
+    "notFound": "Not found"
+  },
+  "footer": {
+    "built": "Built for Hack Uttar Pradesh 2026 · ODOP & Cultural Heritage Tech",
+    "openSource": "Open source (MIT)",
+    "privacy": "Photos are stripped of location data. We store no personal data from people who verify.",
+    "apiDocs": "API docs"
+  },
+  "units": {
+    "keypoints": "keypoints",
+    "days": "days",
+    "inliers": "inliers",
+    "perHour": "/h"
+  }
+}
