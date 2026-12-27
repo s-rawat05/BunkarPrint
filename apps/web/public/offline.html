@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Offline · BunkarPrint</title>
+    <style>
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: system-ui, sans-serif;
+             background: linear-gradient(160deg, #dcebf5, #e3f0dc); color: #111418; }
+      .card { max-width: 420px; margin: 24px; padding: 28px; border-radius: 28px; background: rgba(255,255,255,.7);
+              border: 1px solid rgba(255,255,255,.8); box-shadow: 0 30px 80px -20px rgba(15,35,25,.35); }
+      h1 { font-size: 24px; margin: 0 0 8px; } p { color: #5f6672; line-height: 1.5; }
+      button { margin-top: 12px; border: 0; border-radius: 999px; padding: 12px 18px; font-weight: 600;
+               background: linear-gradient(180deg, #b4ec51, #7ed957); cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>You're offline</h1>
+      <p>Verifying cloth needs the BunkarPrint server: the photo is matched against the registered fingerprint.
+         Reconnect and try again.</p>
+      <p lang="hi">आप ऑफ़लाइन हैं। कपड़ा जाँचने के लिए इंटरनेट चाहिए।</p>
+      <button onclick="location.reload()">Try again</button>
+    </div>
+  </body>
+</html>
