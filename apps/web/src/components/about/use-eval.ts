@@ -30,8 +30,22 @@ export function isEvalResults(x: unknown): x is EvalResults {
 }
 
 /** Same-origin static file copied from eval/ by scripts/sync-eval.mjs. 404 = not measured yet. */
+let manifest: Promise<string[] | null> | null = null;
+
+/** scripts/sync-eval.mjs writes /eval/manifest.json listing the result files that exist, so a missing
+ * file ("not yet measured") is known without requesting it and logging a 404. */
+function availableFiles(): Promise<string[] | null> {
+  manifest ??= fetch("/eval/manifest.json", { cache: "no-store" })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((m: { files?: unknown } | null) => (Array.isArray(m?.files) ? (m.files as string[]) : null))
+    .catch(() => null);
+  return manifest;
+}
+
 export async function loadEval(url: string): Promise<EvalState> {
   try {
+    const files = await availableFiles();
+    if (files && !files.includes(url.split("/").pop() ?? "")) return { status: "missing" };
     const res = await fetch(url, { cache: "no-store" });
     if (res.status === 404) return { status: "missing" };
     if (!res.ok) return { status: "error" };
