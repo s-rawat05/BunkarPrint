@@ -18,8 +18,17 @@ import type {
   Weaver,
 } from "./types";
 
-export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000").replace(/\/$/, "");
+const CONFIGURED_API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "").trim().replace(/\/$/, "");
+/** The API base URL. Falls back to a local API for development only. */
+export const API_URL = CONFIGURED_API_URL || "http://localhost:8000";
+/** False on a deployment built without NEXT_PUBLIC_API_URL (frontend live, backend not connected yet). */
+export const API_CONFIGURED = CONFIGURED_API_URL !== "";
 const BASE = `${API_URL}/api/v1`;
+
+function apiMissingHere(): boolean {
+  if (API_CONFIGURED || typeof window === "undefined") return false;
+  return !["localhost", "127.0.0.1"].includes(window.location.hostname);
+}
 
 export class ApiError extends Error {
   status: number;
@@ -32,6 +41,9 @@ export class ApiError extends Error {
 }
 
 async function request<T>(path: string, init: RequestInit & { coopKey?: string | null } = {}): Promise<T> {
+  if (apiMissingHere()) {
+    throw new ApiError(0, "The verification server isn't connected to this site yet. Please check back soon.");
+  }
   const { coopKey, headers, ...rest } = init;
   const h = new Headers(headers);
   if (coopKey) h.set("X-Coop-Key", coopKey);
