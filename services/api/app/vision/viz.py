@@ -48,12 +48,13 @@ def match_visualization(query: np.ndarray, reference: np.ndarray, pts_q: np.ndar
         cv2.circle(overlay, q, 3, LIME, -1, cv2.LINE_AA)
     canvas = cv2.addWeighted(overlay, 0.85, canvas, 0.15, 0)
     font = cv2.FONT_HERSHEY_SIMPLEX
-    cv2.putText(canvas, f"{n} inliers", (12, 30), font, 0.75, GREEN, 2, cv2.LINE_AA)
-    cv2.putText(canvas, f"{n_outliers} outliers", (180, 30), font, 0.6, RED, 1, cv2.LINE_AA)
+    # keep labels clear of the rounded corners the UI puts on this image
+    cv2.putText(canvas, f"{n} inliers", (24, 31), font, 0.75, GREEN, 2, cv2.LINE_AA)
+    cv2.putText(canvas, f"{n_outliers} outliers", (196, 31), font, 0.6, RED, 1, cv2.LINE_AA)
     if title:
         cv2.putText(canvas, title, (PANEL + GAP, 30), font, 0.55, INK, 1, cv2.LINE_AA)
-    cv2.putText(canvas, labels[0], (8, h + HEADER - 10), font, 0.5, (255, 255, 255), 1, cv2.LINE_AA)
-    cv2.putText(canvas, labels[1], (PANEL + GAP + 8, h + HEADER - 10), font, 0.5, (255, 255, 255), 1, cv2.LINE_AA)
+    cv2.putText(canvas, labels[0], (22, h + HEADER - 14), font, 0.5, (255, 255, 255), 1, cv2.LINE_AA)
+    cv2.putText(canvas, labels[1], (PANEL + GAP + 22, h + HEADER - 14), font, 0.5, (255, 255, 255), 1, cv2.LINE_AA)
     return encode_png(canvas)
 
 
