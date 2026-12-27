@@ -1,0 +1,24 @@
+flowchart LR
+  subgraph Client["Phone / laptop browser"]
+    WEB["Next.js 16 PWA<br/>EN + HI, glass UI"]
+    NOBLE["@noble/ed25519<br/>checks certificates locally"]
+  end
+  subgraph Vercel
+    WEB
+  end
+  subgraph Space["Hugging Face Space (Docker, :7860)"]
+    API["FastAPI /api/v1<br/>slowapi rate limits · JSON logs"]
+    VISION["app/vision<br/>tag → rectify → quality → preprocess<br/>→ RootSIFT → match → regularity → viz"]
+    SIGN["Ed25519 signer<br/>(SIGNING_PRIVATE_KEY)"]
+    RADAR["Clone Radar"]
+    API --> VISION & SIGN & RADAR
+  end
+  subgraph Supabase
+    PG[("Postgres (Alembic)")]
+    S1[("bucket: captures (private)")]
+    S2[("bucket: features (private)")]
+  end
+  WEB -- "multipart photo / JSON" --> API
+  WEB -. "public key baked at build" .-> NOBLE
+  API --> PG
+  API -- "upload / signed URLs" --> S1 & S2

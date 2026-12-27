@@ -1,0 +1,24 @@
+sequenceDiagram
+  autonumber
+  actor Coop as Cooperative (console)
+  participant API as FastAPI
+  participant CV as Vision pipeline
+  participant DB as Postgres
+  participant ST as Storage
+  Coop->>API: POST /pieces (weaver, details[, pre-printed ID])
+  API->>DB: insert piece (draft)
+  API-->>Coop: id + tag PDF URL
+  Note over Coop: print tag at 100 %, cut window,<br/>attach flat on the cloth
+  loop three photos
+    Coop->>API: POST /pieces/{id}/captures (photo)
+    API->>CV: strip EXIF → find tag → rectify → quality gates → RootSIFT
+    CV-->>API: quality report, keypoints
+    API->>ST: photo (no EXIF), window crop, features.npz
+    API->>DB: enrollment_capture
+    API-->>Coop: accepted? + checks + consistency with earlier photos
+  end
+  Coop->>API: POST /pieces/{id}/finalize
+  API->>CV: pairwise match of the captures (all ≥ T_accept?)
+  API->>API: fp_sha256 = SHA-256(feature files) · sign canonical JSON (Ed25519)
+  API->>DB: piece active, cert_json, cert_sig
+  API-->>Coop: certificate + signature (printable card)

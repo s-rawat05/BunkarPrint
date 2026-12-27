@@ -79,7 +79,7 @@ sequenceDiagram
   User->>Web: photograph the window (/verify?piece=…)
   Web->>API: POST /verify (photo, piece_id, city?)
   API->>CV: tag + QR → rectify → quality → RootSIFT
-  API->>DB: look up piece; load enrolled features
+  API->>DB: look up piece, load enrolled features
   API->>CV: match against each enrolment capture (max inliers)
   CV-->>API: inliers → authentic / inconclusive / mismatch
   API->>CV: regularity (experimental) + visualisations

@@ -1,0 +1,24 @@
+sequenceDiagram
+  autonumber
+  actor User as Shopper
+  participant Web as Browser
+  participant API as FastAPI
+  participant CV as Vision pipeline
+  participant DB as Postgres
+  User->>Web: scan QR → /v/BP-XXXXXX
+  Web->>API: GET /pieces/{id}
+  API-->>Web: provenance + certificate + signature
+  Web->>Web: verify Ed25519 signature in the browser
+  User->>Web: photograph the window (/verify?piece=…)
+  Web->>API: POST /verify (photo, piece_id, city?)
+  API->>CV: tag + QR → rectify → quality → RootSIFT
+  API->>DB: look up piece, load enrolled features
+  API->>CV: match against each enrolment capture (max inliers)
+  CV-->>API: inliers → authentic / inconclusive / mismatch
+  API->>CV: regularity (experimental) + visualisations
+  API->>DB: log verification (salted client hash, no IP)
+  alt mismatch
+    API->>DB: Clone Radar — ≥ 2 mismatches from distinct photos → alert + flag piece
+  end
+  API-->>Web: verdict, reasons, evidence URLs, timings
+  Web-->>User: /result/{id}
