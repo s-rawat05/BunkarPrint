@@ -1,1 +1,327 @@
-{}
+{
+  "eyebrow": "Method & results",
+  "title": "How BunkarPrint works, and what we have measured",
+  "intro": "A plain account of the method, the evidence so far and what it can’t do yet. Every evaluation number on this page is loaded from the files the evaluation script writes. None is typed in by hand.",
+  "tocLabel": "On this page",
+  "toc": {
+    "problem": "Problem",
+    "pipeline": "How it works",
+    "whyCloth": "Why not a QR code",
+    "priorArt": "Prior art",
+    "results": "Results",
+    "limitations": "Limitations",
+    "credits": "Credits"
+  },
+  "problem": {
+    "eyebrow": "The problem",
+    "title": "A powerloom copy can pass as handwoven Banarasi",
+    "lead": "Machine-made imitations are faster and cheaper to make, and buyers struggle to tell them apart. A printed label or QR code doesn’t fix this, because the label can be copied onto the fake.",
+    "estimateNote": "These are the speakers’ own estimates from news reports, not official statistics. Quotes are verbatim from the linked articles.",
+    "readSource": "Read the source",
+    "facts": {
+      "share": {
+        "figure": "25%",
+        "unit": "handloom",
+        "claim": "A Varanasi master weaver estimates that only about a quarter of the industry still has handloom weavers.",
+        "who": "A master weaver from Peeli Kothi, Varanasi"
+      },
+      "speed": {
+        "figure": "10 days",
+        "unit": "for one sari by hand",
+        "claim": "On a powerloom, 3–4 saris are made in a single day.",
+        "who": "A Varanasi weaver"
+      },
+      "apart": {
+        "figure": "Most",
+        "unit": "buyers",
+        "claim": "can’t tell a handloom sari from a powerloom one.",
+        "who": "A Varanasi weaver"
+      },
+      "price": {
+        "figure": "4–5×",
+        "unit": "the price",
+        "claim": "Weavers say a genuine handloom Banarasi silk sari costs four to five times more.",
+        "who": "Varanasi weavers"
+      },
+      "imitation": {
+        "figure": "",
+        "unit": "",
+        "claim": "Powerloom owners mass-produce cheap imitations with computerised designs.",
+        "who": "Opinion piece"
+      }
+    }
+  },
+  "pipeline": {
+    "eyebrow": "How it works",
+    "title": "From a phone photo to a verdict",
+    "lead": "The tag tells us which piece to look up. The cloth seen through its window tells us whether this is that piece.",
+    "ariaLabel": "The verification pipeline: 10 steps in 4 stages",
+    "stages": {
+      "capture": "Capture",
+      "fingerprint": "Fingerprint",
+      "decide": "Decide",
+      "trust": "Trust"
+    },
+    "steps": {
+      "photo": {
+        "title": "Phone photo",
+        "detail": "Taken in the browser on any phone. Location data is stripped."
+      },
+      "tag": {
+        "title": "Find the tag",
+        "detail": "4 ArUco corner markers, plus the QR code with the piece ID"
+      },
+      "rectify": {
+        "title": "Rectify the window",
+        "detail": "The 20 × 20 mm window, perspective-corrected to 1024 × 1024 px"
+      },
+      "quality": {
+        "title": "Quality gates",
+        "detail": "Sharpness, glare, darkness, pixel density, perspective"
+      },
+      "preprocess": {
+        "title": "Preprocess",
+        "detail": "CLAHE 2.0 / 8 × 8, high-pass (minus Gaussian σ 15), 6 % margin crop"
+      },
+      "features": {
+        "title": "RootSIFT",
+        "detail": "SIFT with 4,000 features and contrast threshold 0.02, stored as RootSIFT (float16)"
+      },
+      "match": {
+        "title": "Match",
+        "detail": "kNN k = 2, Lowe ratio 0.8, 60 px displacement gate, MAGSAC++ homography at 4 px"
+      },
+      "verdict": {
+        "title": "Verdict",
+        "detail": "Best inlier count against any enrolment photo: ≥ T_accept authentic, < T_reject mismatch, otherwise inconclusive"
+      },
+      "certificate": {
+        "title": "Signed certificate",
+        "detail": "Ed25519 signature over canonical JSON, checked in your browser"
+      },
+      "radar": {
+        "title": "Clone Radar",
+        "detail": "2 or more mismatches from distinct photos flag the piece"
+      }
+    }
+  },
+  "whyCloth": {
+    "eyebrow": "Why not just a QR code or a blockchain",
+    "title": "A label can be copied. The cloth can’t.",
+    "lead": "Any mark printed or attached to the cloth can be reproduced and moved to a fake. The only thing a counterfeiter can’t move is the thread-level texture of the original piece.",
+    "copies": "Copied tag on a fake",
+    "cols": {
+      "qr": {
+        "title": "QR code or hologram label",
+        "body": "Proves that a label exists. A copy of the label scans exactly like the original, so a QR-only check accepts 100 % of copied tags, by construction.",
+        "result": "Passes"
+      },
+      "chain": {
+        "title": "Blockchain record",
+        "body": "Makes the record tamper-proof, but not the link between the record and the cloth. Whoever copies the tag inherits the record.",
+        "result": "Passes"
+      },
+      "cloth": {
+        "title": "BunkarPrint",
+        "body": "The tag only says which piece to look up. The texture seen through its window has to match the texture enrolled at the cooperative.",
+        "result": "Designed to fail"
+      }
+    },
+    "footnote": "How often a copied tag actually fails is measured in the results below."
+  },
+  "priorArt": {
+    "eyebrow": "Prior art, honestly",
+    "title": "We didn’t invent texture fingerprinting",
+    "lead": "Using an object’s own surface texture as its identity is established research. Some of the work we build on:",
+    "open": "Open",
+    "items": {
+      "toreini": {
+        "title": "Texture to the Rescue: Practical Paper Fingerprinting based on Texture Patterns",
+        "meta": "Toreini et al. · ACM TOPS · 2017",
+        "body": "Fingerprints sheets of paper from their texture using a commodity camera."
+      },
+      "patent": {
+        "title": "US Patent 11,210,495",
+        "meta": "United States patent",
+        "body": "Authentication of objects, including clothing, from their micro-texture."
+      },
+      "survey": {
+        "title": "Survey · arXiv:1910.08993",
+        "meta": "arXiv preprint",
+        "body": "Notes that smartphone capture is inconsistent under ambient light. That is one of our main risks too."
+      },
+      "silk": {
+        "title": "Silk as an optical physical unclonable function (PUF)",
+        "meta": "Nature Communications · 2022",
+        "body": "Shows that natural silk can act as an optical physical unclonable function."
+      }
+    },
+    "oursTitle": "What we add",
+    "ours": {
+      "workflow": "A phone-only workflow for GI-tagged handloom: print a tag, enrol at the cooperative, verify from any browser.",
+      "clone": "Copied-tag (clone) detection: the QR code says which piece; the cloth decides whether it is that piece.",
+      "radar": "Clone Radar: repeated mismatches against one piece ID flag a copied tag in circulation.",
+      "regularity": "An experimental weave-regularity score, shown with its caveats and no hand/machine label until it is validated."
+    }
+  },
+  "results": {
+    "eyebrow": "Evaluation",
+    "title": "Results",
+    "lead": "Real and synthetic results are kept apart. Only real photos of real cloth can show how well this works; synthetic numbers only check that the pipeline behaves as designed.",
+    "loading": "Loading results…",
+    "loadError": "Couldn’t load this results file.",
+    "real": {
+      "title": "Real photographs",
+      "badge": "Real photos",
+      "missingTitle": "Real-world accuracy",
+      "missingBody": "We publish accuracy only after measuring it on real cloth photographed with real phones. Until that evaluation runs, this section stays empty on purpose.",
+      "planTitle": "Data collection plan",
+      "plan": {
+        "swatches": "25 or more cloth swatches, including pairs cut from the same bolt (the hardest impostors).",
+        "photos": "6 photos per swatch: 3 on phone A for enrolment and 3 on phone B as tests.",
+        "light": "Test photos taken under daylight, tube light and flash.",
+        "thresholds": "Thresholds are then chosen from these scores, replacing today’s placeholders."
+      },
+      "guide": "Full protocol: <code>eval/COLLECT_GUIDE.md</code>"
+    },
+    "synthetic": {
+      "title": "Synthetic benchmark",
+      "warning": "These numbers come from procedurally generated textures and simulated phone captures. They check that the pipeline behaves as designed and say nothing about real-world accuracy.",
+      "missing": "The synthetic benchmark hasn’t been generated yet (<code>eval/results_synthetic.json</code>)."
+    },
+    "report": {
+      "generated": "Generated {date}",
+      "commit": "commit {commit}",
+      "dataset": "Dataset",
+      "datasetItems": {
+        "swatches": "Swatches",
+        "same_bolt_groups": "Same-bolt groups",
+        "enroll_captures": "Enrolment photos",
+        "test_captures": "Test photos",
+        "rejected_captures": "Rejected by quality gates"
+      },
+      "comparisons": "Comparisons scored",
+      "counts": {
+        "genuine": "Genuine",
+        "impostor": "Impostor",
+        "same_bolt": "Same-bolt impostor"
+      },
+      "thresholds": "Thresholds",
+      "accept": "Authentic at or above",
+      "reject": "Mismatch below",
+      "chosenBy": "How they were chosen",
+      "atThresholds": "At these thresholds",
+      "far": "False accepts (FAR)",
+      "farHint": "Impostor comparisons wrongly called authentic",
+      "frr": "False rejects (FRR)",
+      "frrHint": "Genuine comparisons not accepted (called mismatch or inconclusive)",
+      "farUpper": "FAR, 95 % upper bound",
+      "zeroFar": "No false accepts in {n} impostor comparisons. That doesn’t prove the FAR is zero: with 95 % confidence it is below {upper}.",
+      "methods": {
+        "rule_of_three": "rule of three (3 / n)",
+        "clopper_pearson": "Clopper–Pearson exact interval"
+      },
+      "method": "Method: {method}",
+      "eer": "Equal error rate",
+      "atThreshold": "at threshold {threshold}",
+      "frrAtFar0": "FRR at FAR = 0",
+      "frrAtFar0Hint": "lowest threshold with no false accepts: {threshold}",
+      "inconclusiveGenuine": "Inconclusive · genuine",
+      "inconclusiveImpostor": "Inconclusive · impostor",
+      "inconclusiveHint": "Asked to retake instead of deciding",
+      "sameBolt": "Same-bolt impostors",
+      "sameBoltLead": "Cloth cut from the same bolt shares the design and weave; only the thread-level randomness differs. This is the hardest test.",
+      "sameBoltFar": "False accepts",
+      "sameBoltUpper": "95 % upper bound",
+      "sameBoltMax": "Highest same-bolt score",
+      "sameBoltNone": "No same-bolt pairs in this dataset.",
+      "baseline": "Against a QR-only check",
+      "baselineMethod": "Method",
+      "baselineCopied": "Copied tags accepted",
+      "qrOnly": "QR code only",
+      "ours": "BunkarPrint cloth match",
+      "oursNote": "impostor FAR at T_accept",
+      "lighting": "By lighting",
+      "lightingCols": {
+        "lighting": "Lighting",
+        "n": "Genuine tests",
+        "frr": "False rejects",
+        "median": "Median score"
+      },
+      "lightingNames": {
+        "daylight": "Daylight",
+        "tube": "Tube light",
+        "flash": "Flash",
+        "indoor": "Indoor",
+        "mixed": "Mixed"
+      },
+      "regularity": "Weave-regularity classifier",
+      "validated": "Validated",
+      "notValidated": "Not validated",
+      "cvAccuracy": "Cross-validated accuracy",
+      "regN": "Labelled photos",
+      "ci": "95 % CI {lo} – {hi}",
+      "plots": "Plots (PNG)",
+      "scoreSummary": "{name}: min {min} · median {median} · max {max} (n = {n})"
+    },
+    "charts": {
+      "histTitle": "Score distributions",
+      "histDesc": "How many comparisons got each score (geometric inliers), shown separately for genuine, impostor and same-bolt pairs, with the two thresholds marked.",
+      "histAxis": "Score (geometric inliers) — bins widen to the right",
+      "histRow": "{name} · n = {n}",
+      "histTooltip": "{count} of {n} comparisons scored {lo}–{hi}",
+      "histSummary": "Score histogram. {rows}. Thresholds: T_reject {reject}, T_accept {accept}.",
+      "rocTitle": "ROC curve",
+      "rocDesc": "Genuine accept rate against false accept rate as the accept threshold moves.",
+      "rocX": "False accept rate (FAR), linear scale",
+      "rocY": "Genuine accept rate (TPR)",
+      "rocPoint": "Threshold {threshold}: FAR {far}, TPR {tpr}",
+      "rocOperating": "T_accept",
+      "rocChance": "chance",
+      "rocSummary": "ROC curve with {n} points. At T_accept ({threshold}): FAR {far}, TPR {tpr}.",
+      "rocKeys": "Focus the chart and use the arrow keys to step through the points.",
+      "table": "Show the data as a table",
+      "tableBin": "Score range",
+      "threshold": "Threshold",
+      "far": "FAR",
+      "tpr": "TPR",
+      "rocXLog": "False accept rate (FAR), log scale",
+      "rocScale": "FAR axis",
+      "log": "Log",
+      "linear": "Linear"
+    }
+  },
+  "limitations": {
+    "eyebrow": "Limitations",
+    "title": "What this can’t do yet",
+    "items": {
+      "tag": "The tag is paper and pinned on for the demo. In real use it would be stitched in so that removing it leaves visible damage.",
+      "small": "The evaluation is small. A few dozen swatches can’t rule out rare failures, which is why we report upper bounds and not just point estimates.",
+      "synthetic": "Synthetic numbers are not real-world accuracy. They only show that the pipeline behaves as designed.",
+      "lighting": "Lighting and phones vary. Different cameras, flash and tube light change the image and can push a genuine piece into inconclusive.",
+      "deformation": "Silk stretches and creases. Distortion of the cloth under the window can lower a genuine piece’s score.",
+      "moved": "If the tag is removed and re-attached elsewhere on the same cloth, the window sees a different patch of threads, so the genuine piece fails as a mismatch.",
+      "photo": "Photo of a photo: a high-quality print or screen image of the enrolled cloth might be accepted. Nothing checks that the camera is looking at real fabric.",
+      "trust": "Anyone can enrol a piece at a cooperative. The certificate proves which cooperative signed it, so trust rests on that cooperative’s key and its own checks.",
+      "coldStart": "The free-tier server sleeps when idle, so the first request after a quiet spell can be slow.",
+      "regularity": "The weave-regularity score is not validated and makes no hand- or machine-woven claim."
+    }
+  },
+  "credits": {
+    "eyebrow": "Credits & licences",
+    "title": "Built on open source",
+    "groups": {
+      "web": "Web app",
+      "api": "API & data",
+      "vision": "Vision & science",
+      "testing": "Testing",
+      "fonts": "Fonts"
+    },
+    "project": "Project",
+    "licence": "Licence",
+    "imagesTitle": "Images",
+    "images": "The background and hero images are procedurally generated by <code>scripts/make_assets.py</code>. They are illustrations, not photographs.",
+    "dataTitle": "Data",
+    "data": "No third-party datasets. Synthetic test textures are generated by the project."
+  }
+}
