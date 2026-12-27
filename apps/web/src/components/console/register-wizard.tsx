@@ -421,6 +421,7 @@ function QualityList({ result }: { result: CaptureResult }) {
 
 function CaptureStep({ pieceId, onNext, setError }: { pieceId: string; onNext: () => void; setError: (e: string | null) => void }) {
   const t = useTranslations("console.register.captures");
+  const tr = useTranslations("console.register");
   const { coopKey } = useConsole();
   const [slots, setSlots] = useState<Slot[]>([{ status: "empty" }, { status: "empty" }, { status: "empty" }]);
   const cameraRefs = useRef<(HTMLInputElement | null)[]>([]);
@@ -556,7 +557,7 @@ function CaptureStep({ pieceId, onNext, setError }: { pieceId: string; onNext: (
           {accepted >= 3 && !inconsistent ? t("ready") : t("need", { count: Math.max(0, 3 - accepted) })}
         </p>
         <button type="button" disabled={accepted < 3} onClick={onNext} className="lime-cta h-12 rounded-full px-6 font-semibold disabled:opacity-50">
-          →
+          {tr("next")} →
         </button>
       </div>
     </section>
