@@ -1,1 +1,84 @@
-{}
+{
+  "hero": {
+    "eyebrow": "ODOP · Banarasi handloom · Clone-proof provenance",
+    "title": "Every handwoven piece already has a fingerprint.",
+    "subtitle": "Handwoven cloth carries tiny random irregularities in its threads that no one can reproduce. BunkarPrint photographs them through a window in a printed tag, so a copied tag on a fake simply doesn't match.",
+    "ctaVerify": "Verify a piece",
+    "ctaLab": "Try the lab",
+    "ctaConsole": "Cooperative console",
+    "scanLabel": "Cloth seen through the tag window",
+    "illustration": "Illustration"
+  },
+  "problem": {
+    "title": "The problem",
+    "lead": "Machine-made copies are sold as genuine Banarasi handloom, and shoppers can't tell the difference.",
+    "facts": {
+      "share": {
+        "value": "~25%",
+        "label": "of the industry still has handloom weavers",
+        "who": "A Varanasi master weaver's estimate, quoted by The Wire (2023)"
+      },
+      "speed": {
+        "value": "3–4 saris a day",
+        "label": "on a power loom, against about 10 days for one sari by hand",
+        "who": "A Varanasi weaver quoted by The Wire (2023)"
+      },
+      "price": {
+        "value": "4–5×",
+        "label": "what a genuine handloom Banarasi silk sari costs compared with the fakes",
+        "who": "Varanasi weavers, quoted by National Herald (2021)"
+      },
+      "copies": {
+        "value": "Cheap imitations",
+        "label": "mass-produced by powerloom owners with computerised designs",
+        "who": "TERI opinion piece (2012)"
+      }
+    },
+    "tellApart": "“Most people cannot tell the products apart.” — a Varanasi weaver, The Wire",
+    "source": "Source"
+  },
+  "qr": {
+    "title": "Why a QR code isn't enough",
+    "lead": "A QR code — or a blockchain record behind it — is just a label. Copy it onto a fake and it still scans as genuine. The cloth underneath is the part nobody can copy.",
+    "genuine": "Genuine handloom",
+    "fake": "Powerloom copy",
+    "copying": "Tag photocopied onto the fake",
+    "qrOnly": "QR-only check",
+    "qrSays": "Scans fine — “Genuine”",
+    "bpSays": "BunkarPrint: MISMATCH",
+    "bpDetail": "The tag is real, the cloth isn't. Possible copied tag — logged by Clone Radar.",
+    "replay": "Replay"
+  },
+  "how": {
+    "title": "How it works",
+    "steps": {
+      "enrol": {
+        "title": "Enrol",
+        "body": "The weavers' cooperative pins a printed tag on the cloth and takes three phone photos through its window. BunkarPrint turns the texture into a fingerprint and issues an Ed25519-signed certificate."
+      },
+      "verify": {
+        "title": "Verify",
+        "body": "Anyone scans the QR and photographs the same window. Same cloth → AUTHENTIC. Genuine tag on other cloth → MISMATCH. Unknown tag → NO RECORD."
+      },
+      "radar": {
+        "title": "Clone Radar",
+        "body": "Every mismatch is logged. When a tag fails on different cloth twice, it's flagged and its public page warns: verify the cloth, not the QR."
+      }
+    }
+  },
+  "stats": {
+    "title": "Live from the server",
+    "pieces": "pieces registered",
+    "verifications": "verifications",
+    "authentic": "authentic",
+    "alerts": "clone alerts",
+    "sampleNote": "Includes {pieces} sample pieces and {verifications} checks on sample data used for the demo.",
+    "offline": "Live numbers unavailable — the server may be waking up.",
+    "updated": "Updated {time}"
+  },
+  "cta": {
+    "title": "Try it on a real tag",
+    "body": "Print a tag, pin it on cloth, and photograph the window. Or open the lab to compare synthetic test textures right now.",
+    "accuracy": "Accuracy on real cloth: see Method & results. We only report numbers we have measured."
+  }
+}
