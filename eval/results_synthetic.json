@@ -1,0 +1,706 @@
+{
+  "kind": "synthetic",
+  "label": "SYNTHETIC test textures \u2014 procedurally generated weave and simulated phone captures. Not evidence of real-world accuracy.",
+  "generated_at": "2026-12-27T18:36:56Z",
+  "git_commit": "c68bf3a",
+  "dataset": {
+    "swatches": 30,
+    "same_bolt_groups": 6,
+    "enroll_captures": 90,
+    "test_captures": 90,
+    "rejected_captures": 0,
+    "notes": "Phone A = enrolment (3 per swatch), phone B = tests (daylight, tube light, flash). Rejected captures failed a quality gate and would be asked to retake."
+  },
+  "thresholds": {
+    "T_accept": 40,
+    "T_reject": 15,
+    "chosen_by": "current thresholds.json (source: default); synthetic runs never change production thresholds. The rule would suggest T_accept=25, T_reject=15."
+  },
+  "counts": {
+    "genuine": 90,
+    "impostor": 2574,
+    "same_bolt": 36
+  },
+  "metrics": {
+    "eer": 0.0,
+    "eer_threshold": 2371.0,
+    "frr_at_far0": 0.0,
+    "far0_threshold": 15,
+    "at_thresholds": {
+      "FAR": {
+        "rate": 0.0,
+        "k": 0,
+        "n": 2610
+      },
+      "FRR": {
+        "rate": 0.0,
+        "k": 0,
+        "n": 90
+      },
+      "inconclusive_genuine": {
+        "rate": 0.0,
+        "k": 0,
+        "n": 90
+      },
+      "inconclusive_impostor": {
+        "rate": 0.0,
+        "k": 0,
+        "n": 2610
+      },
+      "far_upper_95": 0.0011471316839662127,
+      "far_upper_95_method": "one-sided 95% Clopper\u2013Pearson; with 0 false accepts this is \u2248 the rule of three (3/n). Comparisons share photos, so the bound is optimistic."
+    },
+    "same_bolt": {
+      "FAR": {
+        "rate": 0.0,
+        "k": 0,
+        "n": 36
+      },
+      "far_upper_95": 0.07984650951989439,
+      "max_score": 9
+    }
+  },
+  "roc": [
+    {
+      "threshold": 0,
+      "far": 1.0,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 4,
+      "far": 0.14904214559386972,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 5,
+      "far": 0.1053639846743295,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 6,
+      "far": 0.06934865900383141,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 7,
+      "far": 0.045210727969348656,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 8,
+      "far": 0.029885057471264367,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 9,
+      "far": 0.013409961685823755,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 10,
+      "far": 0.008045977011494253,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 11,
+      "far": 0.005747126436781609,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 12,
+      "far": 0.0026819923371647508,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 13,
+      "far": 0.0007662835249042146,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 14,
+      "far": 0.0003831417624521073,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 2371,
+      "far": 0.0,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 2566,
+      "far": 0.0,
+      "tpr": 0.9888888888888889
+    },
+    {
+      "threshold": 2596,
+      "far": 0.0,
+      "tpr": 0.9777777777777777
+    },
+    {
+      "threshold": 2617,
+      "far": 0.0,
+      "tpr": 0.9666666666666667
+    },
+    {
+      "threshold": 2672,
+      "far": 0.0,
+      "tpr": 0.9555555555555556
+    },
+    {
+      "threshold": 2717,
+      "far": 0.0,
+      "tpr": 0.9444444444444444
+    },
+    {
+      "threshold": 2757,
+      "far": 0.0,
+      "tpr": 0.9333333333333333
+    },
+    {
+      "threshold": 2796,
+      "far": 0.0,
+      "tpr": 0.9222222222222223
+    },
+    {
+      "threshold": 2859,
+      "far": 0.0,
+      "tpr": 0.9111111111111111
+    },
+    {
+      "threshold": 2862,
+      "far": 0.0,
+      "tpr": 0.9
+    },
+    {
+      "threshold": 2873,
+      "far": 0.0,
+      "tpr": 0.8888888888888888
+    },
+    {
+      "threshold": 2881,
+      "far": 0.0,
+      "tpr": 0.8777777777777778
+    },
+    {
+      "threshold": 2886,
+      "far": 0.0,
+      "tpr": 0.8666666666666667
+    },
+    {
+      "threshold": 2906,
+      "far": 0.0,
+      "tpr": 0.8555555555555555
+    },
+    {
+      "threshold": 2909,
+      "far": 0.0,
+      "tpr": 0.8444444444444444
+    },
+    {
+      "threshold": 2930,
+      "far": 0.0,
+      "tpr": 0.8222222222222222
+    },
+    {
+      "threshold": 2947,
+      "far": 0.0,
+      "tpr": 0.8111111111111111
+    },
+    {
+      "threshold": 2951,
+      "far": 0.0,
+      "tpr": 0.7888888888888889
+    },
+    {
+      "threshold": 2970,
+      "far": 0.0,
+      "tpr": 0.7777777777777778
+    },
+    {
+      "threshold": 2989,
+      "far": 0.0,
+      "tpr": 0.7666666666666667
+    },
+    {
+      "threshold": 2995,
+      "far": 0.0,
+      "tpr": 0.7555555555555555
+    },
+    {
+      "threshold": 3006,
+      "far": 0.0,
+      "tpr": 0.7333333333333333
+    },
+    {
+      "threshold": 3008,
+      "far": 0.0,
+      "tpr": 0.7222222222222222
+    },
+    {
+      "threshold": 3013,
+      "far": 0.0,
+      "tpr": 0.7111111111111111
+    },
+    {
+      "threshold": 3020,
+      "far": 0.0,
+      "tpr": 0.7
+    },
+    {
+      "threshold": 3023,
+      "far": 0.0,
+      "tpr": 0.6888888888888889
+    },
+    {
+      "threshold": 3028,
+      "far": 0.0,
+      "tpr": 0.6777777777777778
+    },
+    {
+      "threshold": 3045,
+      "far": 0.0,
+      "tpr": 0.6666666666666666
+    },
+    {
+      "threshold": 3056,
+      "far": 0.0,
+      "tpr": 0.6555555555555556
+    },
+    {
+      "threshold": 3059,
+      "far": 0.0,
+      "tpr": 0.6444444444444445
+    },
+    {
+      "threshold": 3061,
+      "far": 0.0,
+      "tpr": 0.6222222222222222
+    },
+    {
+      "threshold": 3072,
+      "far": 0.0,
+      "tpr": 0.6111111111111112
+    },
+    {
+      "threshold": 3092,
+      "far": 0.0,
+      "tpr": 0.6
+    },
+    {
+      "threshold": 3094,
+      "far": 0.0,
+      "tpr": 0.5888888888888889
+    },
+    {
+      "threshold": 3105,
+      "far": 0.0,
+      "tpr": 0.5777777777777777
+    },
+    {
+      "threshold": 3128,
+      "far": 0.0,
+      "tpr": 0.5666666666666667
+    },
+    {
+      "threshold": 3137,
+      "far": 0.0,
+      "tpr": 0.5555555555555556
+    },
+    {
+      "threshold": 3149,
+      "far": 0.0,
+      "tpr": 0.5444444444444444
+    },
+    {
+      "threshold": 3163,
+      "far": 0.0,
+      "tpr": 0.5333333333333333
+    },
+    {
+      "threshold": 3167,
+      "far": 0.0,
+      "tpr": 0.5222222222222223
+    },
+    {
+      "threshold": 3180,
+      "far": 0.0,
+      "tpr": 0.5111111111111111
+    },
+    {
+      "threshold": 3199,
+      "far": 0.0,
+      "tpr": 0.5
+    },
+    {
+      "threshold": 3203,
+      "far": 0.0,
+      "tpr": 0.4888888888888889
+    },
+    {
+      "threshold": 3204,
+      "far": 0.0,
+      "tpr": 0.4777777777777778
+    },
+    {
+      "threshold": 3207,
+      "far": 0.0,
+      "tpr": 0.4666666666666667
+    },
+    {
+      "threshold": 3208,
+      "far": 0.0,
+      "tpr": 0.45555555555555555
+    },
+    {
+      "threshold": 3209,
+      "far": 0.0,
+      "tpr": 0.4444444444444444
+    },
+    {
+      "threshold": 3213,
+      "far": 0.0,
+      "tpr": 0.4222222222222222
+    },
+    {
+      "threshold": 3217,
+      "far": 0.0,
+      "tpr": 0.4111111111111111
+    },
+    {
+      "threshold": 3220,
+      "far": 0.0,
+      "tpr": 0.4
+    },
+    {
+      "threshold": 3226,
+      "far": 0.0,
+      "tpr": 0.3888888888888889
+    },
+    {
+      "threshold": 3229,
+      "far": 0.0,
+      "tpr": 0.37777777777777777
+    },
+    {
+      "threshold": 3230,
+      "far": 0.0,
+      "tpr": 0.36666666666666664
+    },
+    {
+      "threshold": 3232,
+      "far": 0.0,
+      "tpr": 0.35555555555555557
+    },
+    {
+      "threshold": 3234,
+      "far": 0.0,
+      "tpr": 0.34444444444444444
+    },
+    {
+      "threshold": 3236,
+      "far": 0.0,
+      "tpr": 0.3333333333333333
+    },
+    {
+      "threshold": 3247,
+      "far": 0.0,
+      "tpr": 0.32222222222222224
+    },
+    {
+      "threshold": 3257,
+      "far": 0.0,
+      "tpr": 0.3111111111111111
+    },
+    {
+      "threshold": 3259,
+      "far": 0.0,
+      "tpr": 0.3
+    },
+    {
+      "threshold": 3270,
+      "far": 0.0,
+      "tpr": 0.28888888888888886
+    },
+    {
+      "threshold": 3276,
+      "far": 0.0,
+      "tpr": 0.2777777777777778
+    },
+    {
+      "threshold": 3277,
+      "far": 0.0,
+      "tpr": 0.26666666666666666
+    },
+    {
+      "threshold": 3278,
+      "far": 0.0,
+      "tpr": 0.25555555555555554
+    },
+    {
+      "threshold": 3284,
+      "far": 0.0,
+      "tpr": 0.24444444444444444
+    },
+    {
+      "threshold": 3289,
+      "far": 0.0,
+      "tpr": 0.23333333333333334
+    },
+    {
+      "threshold": 3292,
+      "far": 0.0,
+      "tpr": 0.2222222222222222
+    },
+    {
+      "threshold": 3295,
+      "far": 0.0,
+      "tpr": 0.2111111111111111
+    },
+    {
+      "threshold": 3305,
+      "far": 0.0,
+      "tpr": 0.2
+    },
+    {
+      "threshold": 3318,
+      "far": 0.0,
+      "tpr": 0.18888888888888888
+    },
+    {
+      "threshold": 3325,
+      "far": 0.0,
+      "tpr": 0.17777777777777778
+    },
+    {
+      "threshold": 3330,
+      "far": 0.0,
+      "tpr": 0.16666666666666666
+    },
+    {
+      "threshold": 3346,
+      "far": 0.0,
+      "tpr": 0.15555555555555556
+    },
+    {
+      "threshold": 3352,
+      "far": 0.0,
+      "tpr": 0.14444444444444443
+    },
+    {
+      "threshold": 3355,
+      "far": 0.0,
+      "tpr": 0.13333333333333333
+    },
+    {
+      "threshold": 3363,
+      "far": 0.0,
+      "tpr": 0.12222222222222222
+    },
+    {
+      "threshold": 3370,
+      "far": 0.0,
+      "tpr": 0.1111111111111111
+    },
+    {
+      "threshold": 3380,
+      "far": 0.0,
+      "tpr": 0.1
+    },
+    {
+      "threshold": 3385,
+      "far": 0.0,
+      "tpr": 0.08888888888888889
+    },
+    {
+      "threshold": 3386,
+      "far": 0.0,
+      "tpr": 0.07777777777777778
+    },
+    {
+      "threshold": 3395,
+      "far": 0.0,
+      "tpr": 0.06666666666666667
+    },
+    {
+      "threshold": 3403,
+      "far": 0.0,
+      "tpr": 0.05555555555555555
+    },
+    {
+      "threshold": 3420,
+      "far": 0.0,
+      "tpr": 0.044444444444444446
+    },
+    {
+      "threshold": 3427,
+      "far": 0.0,
+      "tpr": 0.03333333333333333
+    },
+    {
+      "threshold": 3445,
+      "far": 0.0,
+      "tpr": 0.022222222222222223
+    },
+    {
+      "threshold": 3452,
+      "far": 0.0,
+      "tpr": 0.011111111111111112
+    },
+    {
+      "threshold": 3453,
+      "far": 0.0,
+      "tpr": 0.0
+    }
+  ],
+  "score_summary": {
+    "genuine": {
+      "min": 2371,
+      "median": 3189.5,
+      "max": 3452,
+      "n": 90
+    },
+    "impostor": {
+      "min": 0,
+      "median": 0.0,
+      "max": 14,
+      "n": 2574
+    },
+    "same_bolt": {
+      "min": 0,
+      "median": 0.0,
+      "max": 9,
+      "n": 36
+    }
+  },
+  "histogram": {
+    "bin_edges": [
+      0,
+      1,
+      4,
+      8,
+      15,
+      25,
+      40,
+      60,
+      100,
+      150,
+      250,
+      400,
+      650,
+      1000,
+      1600,
+      2500,
+      4000,
+      10000
+    ],
+    "genuine": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      89,
+      0
+    ],
+    "impostor": [
+      2199,
+      0,
+      300,
+      75,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "same_bolt": [
+      22,
+      0,
+      11,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "by_lighting": [
+    {
+      "lighting": "daylight",
+      "n_genuine": 30,
+      "FRR": {
+        "rate": 0.0,
+        "k": 0,
+        "n": 30
+      },
+      "median_score": 3173.5
+    },
+    {
+      "lighting": "tube",
+      "n_genuine": 30,
+      "FRR": {
+        "rate": 0.0,
+        "k": 0,
+        "n": 30
+      },
+      "median_score": 3214.0
+    },
+    {
+      "lighting": "flash",
+      "n_genuine": 30,
+      "FRR": {
+        "rate": 0.0,
+        "k": 0,
+        "n": 30
+      },
+      "median_score": 3138.5
+    }
+  ],
+  "baseline_qr_only": {
+    "copied_tag_accept_rate": 1.0,
+    "note": "By construction: a QR code carries no information about the cloth, so a copied tag on any cloth scans as genuine. Analytical, not measured."
+  },
+  "regularity": {
+    "validated": false,
+    "n": 180,
+    "swatches": 30,
+    "cv_accuracy": 0.9944,
+    "ci95": [
+      0.9692,
+      0.999
+    ],
+    "cut": 93.3,
+    "note": "Threshold on the regularity index, 5-fold cross-validation grouped by swatch (captures of one swatch never span train and test). Wilson 95% CI over captures (not independent: optimistic). SYNTHETIC: says nothing about real cloth."
+  },
+  "plots": {
+    "hist": "plots/hist_synthetic.png",
+    "roc": "plots/roc_synthetic.png"
+  }
+}
