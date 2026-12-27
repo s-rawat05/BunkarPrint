@@ -1,0 +1,4 @@
+# False positives: the generic-api-key rule matches the type annotation `key: Ed25519PrivateKey | None`
+# (no secret value). Reviewed 27 Dec 2026.
+45c52f17fd618f66226fffb087d1af75d7346893:services/api/app/crypto/signing.py:generic-api-key:100
+45c52f17fd618f66226fffb087d1af75d7346893:services/api/app/crypto/signing.py:generic-api-key:119
