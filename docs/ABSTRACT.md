@@ -1,6 +1,6 @@
 # BunkarPrint: phone-based cloth fingerprints against copied handloom tags
 
-*Hack Uttar Pradesh 2026 · Track: ODOP & Cultural Heritage Tech · Team: \<team name\>*
+*Hack Uttar Pradesh 2026 · Track: ODOP & Cultural Heritage Tech · Team: PRIME ERA*
 
 **Tagline:** Every handwoven piece already has a fingerprint.
 
