@@ -101,7 +101,7 @@ export function HourlyChart({ dashboard }: { dashboard: Dashboard }) {
               <line x1={nowX} x2={nowX} y1={20} y2={H} className="stroke-ink dark:stroke-white" strokeWidth={1.2} />
               <g transform={`translate(${Math.min(Math.max(nowX, 52), W - 52)}, 10)`}>
                 <rect x={-50} y={-10} width={100} height={22} rx={11} className="fill-ink dark:fill-white" />
-                <text x={0} y={5} textAnchor="middle" className="fill-white text-[11px] font-medium dark:fill-ink">
+                <text x={0} y={5} textAnchor="middle" className="fill-white text-[11px] font-medium dark:fill-[#111418]">
                   {t("now", { rate: lastHour })}
                 </text>
               </g>

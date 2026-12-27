@@ -217,7 +217,7 @@ function ResultDetails({ res }: { res: VerifyResponse }) {
         <Timings timings={res.timings_ms} />
       </motion.div>
 
-      <p className="px-1 text-center text-[13px] text-muted-foreground">
+      <p className="glass mx-auto w-fit rounded-full px-4 py-1.5 text-center text-[13px] text-foreground/75">
         {t("checkedAt", { date: formatDateTime(res.created_at, locale) })} · <span className="font-mono">{res.verification_id.slice(0, 8)}</span>
       </p>
     </div>

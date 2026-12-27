@@ -11,9 +11,8 @@ import { cn } from "@/lib/utils";
 export function SiteFooter() {
   const t = useTranslations("common.footer");
   return (
-    <footer className="mx-auto mt-16 max-w-6xl px-4 pb-10 text-sm text-muted-foreground sm:px-6">
-      <div className="zari-rule mb-6 h-px w-full opacity-60" />
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+    <footer className="mx-auto mt-16 max-w-6xl px-4 pb-10 text-sm text-foreground/75 sm:px-6">
+      <div className="glass-strong flex flex-col gap-3 rounded-3xl px-5 py-5 sm:flex-row sm:items-start sm:justify-between">
         <div className="max-w-xl space-y-1.5">
           <p className="font-medium text-foreground/80">{t("built")}</p>
           <p>{t("privacy")}</p>

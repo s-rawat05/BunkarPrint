@@ -44,9 +44,9 @@ function Swatch({ irregular, hue, seed, label }: { irregular: boolean; hue: stri
 function MiniTag() {
   return (
     <div className="flex h-[92px] w-[60px] flex-col items-center rounded-md bg-white p-1.5 shadow-lg ring-1 ring-black/10">
-      <QrCode className="size-7 text-ink" aria-hidden />
+      <QrCode className="size-7 text-[#111418]" aria-hidden />
       <div className="mt-1.5 size-7 rounded-[3px] border border-dashed border-black/40 bg-transparent" />
-      <span className="mt-1 font-mono text-[6px] text-ink">BP-7K3Q9X</span>
+      <span className="mt-1 font-mono text-[6px] text-[#111418]">BP-7K3Q9X</span>
     </div>
   );
 }
