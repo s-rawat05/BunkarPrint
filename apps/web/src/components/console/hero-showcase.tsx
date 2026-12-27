@@ -85,7 +85,7 @@ export function HeroShowcase({ data, zoom = false }: { data: HeroData | null; zo
       </motion.div>
 
       {data && (
-        <svg className="pointer-events-none absolute inset-0 size-full overflow-visible" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
+        <svg className="pointer-events-none absolute inset-0 hidden size-full overflow-visible sm:block" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
           {chips.map((c, i) => {
             const [ax, ay] = toStage(c.anchor);
             const [cx, cy] = c.pos;
@@ -113,7 +113,7 @@ export function HeroShowcase({ data, zoom = false }: { data: HeroData | null; zo
           return (
             <motion.span
               key={`dot-${c.key}`}
-              className="absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-leaf ring-4 ring-leaf/25"
+              className="absolute hidden size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-leaf ring-4 ring-leaf/25 sm:block"
               style={{ left: `${ax * 100}%`, top: `${ay * 100}%` }}
               initial={reduce ? false : { scale: 0 }}
               animate={{ scale: 1 }}
@@ -126,7 +126,7 @@ export function HeroShowcase({ data, zoom = false }: { data: HeroData | null; zo
         chips.map((c, i) => (
           <motion.div
             key={c.key}
-            className="glass-strong absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-2.5 rounded-2xl py-2 pl-2 pr-3.5 shadow-[0_10px_30px_-12px_rgba(20,40,20,0.35)]"
+            className="glass-strong absolute hidden -translate-x-1/2 -translate-y-1/2 items-center gap-2.5 rounded-2xl py-2 pl-2 pr-3.5 shadow-[0_10px_30px_-12px_rgba(20,40,20,0.35)] sm:flex"
             style={{ left: `${c.pos[0] * 100}%`, top: `${c.pos[1] * 100}%` }}
             initial={reduce ? false : { opacity: 0, scale: 0.6 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -140,6 +140,19 @@ export function HeroShowcase({ data, zoom = false }: { data: HeroData | null; zo
           </motion.div>
         ))}
 
+      {data && (
+        <ul className="absolute inset-x-0 bottom-6 flex flex-wrap justify-center gap-2 sm:hidden">
+          {chips.map((c) => (
+            <li key={`m-${c.key}`} className="glass-strong flex items-center gap-2 rounded-2xl py-1.5 pl-1.5 pr-3">
+              <span className="inline-flex size-7 items-center justify-center rounded-lg bg-leaf text-white">{c.icon}</span>
+              <span className="leading-tight">
+                <span className="block text-[13px] font-semibold num">{c.value}</span>
+                <span className="block text-[11px] text-muted-foreground">{c.caption}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
       {data ? (
         <Link
           href={`/console/pieces/${data.pieceId}`}
