@@ -6,7 +6,7 @@ import { useParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
 
-import { SampleBadge, StatusBadge } from "@/components/bp/badges";
+import { SampleBadge, StatusBadge, SyntheticBadge } from "@/components/bp/badges";
 import { SignatureBadge } from "@/components/bp/signature-badge";
 import { useConsole } from "@/components/console/console-context";
 import { HatchedBar } from "@/components/console/piece-cards";
@@ -113,6 +113,7 @@ export function PieceDetail() {
                 <p className="num text-[12px] text-muted-foreground">
                   {t("keypoints", { count: formatInt(c.n_keypoints) })} · {t("sharpness", { value: Math.round(c.sharpness) })}
                 </p>
+                {c.synthetic && <SyntheticBadge className="px-1.5 py-0.5 text-[10px]" />}
               </li>
             ))}
           </ul>

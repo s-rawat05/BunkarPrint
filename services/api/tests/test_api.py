@@ -156,13 +156,16 @@ def test_full_enroll_verify_and_clone_radar(client, coop, photos, monkeypatch):
     assert bad["accepted"] is False and any("blurry" in r for r in bad["reasons"])
 
     # finalize needs three captures
-    first = _upload(client, coop, PID, _with_gps(photos["enroll"][0])).json()
+    first = client.post(f"/api/v1/pieces/{PID}/captures?synthetic=true", headers=coop["headers"],
+                        files={"image": ("c.jpg", _with_gps(photos["enroll"][0]), "image/jpeg")}).json()
+    assert first["capture"]["synthetic"] is True
     assert first["accepted"], first
     assert first["n_keypoints"] > 500 and first["capture"]["preview_url"]
     r = client.post(f"/api/v1/pieces/{PID}/finalize", headers=coop["headers"])
     assert r.status_code == 409
     for data in photos["enroll"][1:]:
-        res = _upload(client, coop, PID, data).json()
+        res = client.post(f"/api/v1/pieces/{PID}/captures?synthetic=true", headers=coop["headers"],
+                          files={"image": ("c.jpg", data, "image/jpeg")}).json()
         assert res["accepted"] and res["consistent"], res
     fin = client.post(f"/api/v1/pieces/{PID}/finalize", headers=coop["headers"])
     assert fin.status_code == 200, fin.text
@@ -208,6 +211,7 @@ def test_full_enroll_verify_and_clone_radar(client, coop, photos, monkeypatch):
 
     pub_piece = client.get(f"/api/v1/pieces/{PID}").json()
     assert pub_piece["status"] == "flagged" and pub_piece["flagged"] is True
+    assert pub_piece["synthetic_texture"] is True
     assert pub_piece["clone_alert"]["type"] == "tag_cloned"
     assert set(pub_piece["clone_alert"]["details"]["cities"]) == {"Surat", "Delhi"}
 

@@ -110,7 +110,8 @@ def main() -> None:
             shots = [synth.capture(sw, pid, url, synth.gentle_spec(out_size=OUT, roll_deg=r_, lighting=li), 10 * k + i)
                      for i, (r_, li) in enumerate(((4, "daylight"), (-7, "tube"), (10, "flash")))]
         for i, img in enumerate(shots):
-            res = api.post(f"/pieces/{pid}/captures", files={"image": (f"c{i}.jpg", img, "image/jpeg")}, headers=h).json()
+            res = api.post(f"/pieces/{pid}/captures", files={"image": (f"c{i}.jpg", img, "image/jpeg")}, headers=h,
+                           params={"synthetic": "true"} if source == "synthetic" else None).json()
             if not res.get("accepted"):
                 sys.exit(f"{pid}: capture {i} refused: {res.get('reasons')}")
         r = api.post(f"/pieces/{pid}/finalize", headers=h)

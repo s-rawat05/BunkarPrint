@@ -68,6 +68,7 @@ export interface PiecePublic {
   clone_alert: AlertOut | null;
   verification_count: number;
   window_preview_url: string | null;
+  synthetic_texture?: boolean;
 }
 
 export interface QualityCheck {
@@ -241,6 +242,7 @@ export interface Dashboard {
 
 export interface CaptureOut {
   id: string;
+  synthetic?: boolean;
   n_keypoints: number;
   sharpness: number;
   quality: QualityReport;

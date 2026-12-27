@@ -100,6 +100,7 @@ class PiecePublic(BaseModel):
     clone_alert: AlertOut | None
     verification_count: int
     window_preview_url: str | None = Field(description="Rectified cloth window from enrollment (signed URL)")
+    synthetic_texture: bool = Field(False, description="True when the piece was enrolled with synthetic test textures")
 
 
 class Thresholds(BaseModel):

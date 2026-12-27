@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import uuid
 
-from fastapi import APIRouter, Depends, File, HTTPException, Request, UploadFile
+from fastapi import APIRouter, Depends, File, HTTPException, Query, Request, UploadFile
 from sqlalchemy.orm import Session
 
 from app.config import load_thresholds
@@ -51,12 +51,13 @@ def create_piece(body: PieceCreate, request: Request, coop: Cooperative = Depend
 
 
 @router.post("/{piece_id}/captures")
-def upload_capture(piece_id: str, image: UploadFile = File(...), coop: Cooperative = Depends(require_coop),
-                   db: Session = Depends(get_db)) -> dict:
+def upload_capture(piece_id: str, image: UploadFile = File(...),
+                   synthetic: bool = Query(False, description="True when the photo is a generated synthetic test texture"),
+                   coop: Cooperative = Depends(require_coop), db: Session = Depends(get_db)) -> dict:
     """One enrollment photo. Returns the quality report, keypoint count, preview and consistency with
     earlier captures. Photos that fail a gate are **not** stored (``accepted: false`` + reasons)."""
     piece = get_coop_piece(db, coop, piece_id)
-    return add_capture(db, get_storage(), piece, read_upload(image))
+    return add_capture(db, get_storage(), piece, read_upload(image), synthetic=synthetic)
 
 
 @router.delete("/{piece_id}/captures/{capture_id}", status_code=204)

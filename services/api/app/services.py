@@ -136,6 +136,7 @@ def public_piece(db: Session, storage: Storage, piece: Piece) -> dict:
     n_verif = db.scalar(select(func.count(Verification.id)).where(Verification.piece_id == piece.id,
                                                                    Verification.is_test.is_(False))) or 0
     preview = piece.captures[0].canonical_path if piece.captures else None
+    synthetic = bool(piece.captures) and all((c.quality or {}).get("synthetic") for c in piece.captures)
     return {
         "id": piece.id,
         "title": piece.title,
@@ -156,6 +157,7 @@ def public_piece(db: Session, storage: Storage, piece: Piece) -> dict:
         "clone_alert": alert_out(alert) if alert else None,
         "verification_count": int(n_verif),
         "window_preview_url": safe_signed_url(storage, BUCKET_CAPTURES, preview),
+        "synthetic_texture": synthetic,
     }
 
 
@@ -171,10 +173,11 @@ def get_coop_piece(db: Session, coop: Cooperative, piece_id: str) -> Piece:
 
 def capture_out(storage: Storage, c: EnrollmentCapture) -> dict:
     return {"id": c.id, "n_keypoints": c.n_keypoints, "sharpness": round(c.sharpness, 1), "quality": c.quality,
+            "synthetic": bool((c.quality or {}).get("synthetic")),
             "preview_url": safe_signed_url(storage, BUCKET_CAPTURES, c.canonical_path), "created_at": c.created_at}
 
 
-def add_capture(db: Session, storage: Storage, piece: Piece, data: bytes) -> dict:
+def add_capture(db: Session, storage: Storage, piece: Piece, data: bytes, synthetic: bool = False) -> dict:
     if piece.status != PieceStatus.draft:
         raise HTTPException(status.HTTP_409_CONFLICT, "This piece is already finalised")
     if len(piece.captures) >= MAX_CAPTURES:
@@ -207,8 +210,8 @@ def add_capture(db: Session, storage: Storage, piece: Piece, data: bytes) -> dic
     sharp = next(c.value for c in a.quality.checks if c.name == "sharpness")
     cap = EnrollmentCapture(id=cid, piece_id=piece.id, image_path=f"{prefix}.jpg",
                             canonical_path=f"{prefix}_window.jpg", features_path=f"{prefix}.npz",
-                            n_keypoints=len(a.features), sharpness=float(sharp), quality=a.quality.to_dict(),
-                            created_at=utcnow())
+                            n_keypoints=len(a.features), sharpness=float(sharp),
+                            quality={**a.quality.to_dict(), "synthetic": synthetic}, created_at=utcnow())
     consistency = []
     with timer.stage("consistency"):
         for other in piece.captures:
@@ -445,7 +448,8 @@ def lab_compare(storage: Storage, data_a: bytes, data_b: bytes) -> dict:
     lab_id = uuid.uuid4().hex
     with timer.stage("viz"):
         viz_url = _lab_put(storage, lab_id, "match.png",
-                           match_visualization(a.canonical_cropped, b.canonical_cropped, m.pts_a, m.pts_b, m.outliers), "image/png")
+                           match_visualization(a.canonical_cropped, b.canonical_cropped, m.pts_a, m.pts_b, m.outliers,
+                                               labels=("photo A", "photo B")), "image/png")
     return {**out, "verdict": decide(m.inliers, t), "reasons": warnings, "inliers": m.inliers,
             "inlier_ratio": round(m.inlier_ratio, 4), "match": m.summary(), "strength_pct": match_strength(m.inliers, t),
             "viz_url": viz_url, "timings_ms": {"a": a.timings_ms, "b": b.timings_ms, **timer.ms}}
