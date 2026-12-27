@@ -252,7 +252,7 @@ def capture_homography(scene_wh: tuple[int, int], spec: CaptureSpec) -> np.ndarr
 
 def simulate_capture(scene: Scene, spec: CaptureSpec, seed: int = 0) -> bytes:
     """Render a JPEG 'phone photo' of the scene."""
-    rng = np.random.default_rng(seed)
+    rng = np.random.default_rng(seed & 0xFFFFFFFF)  # any int, including negatives
     img = scene.image
     sh, sw = img.shape[:2]
     ow, oh = spec.out_size
