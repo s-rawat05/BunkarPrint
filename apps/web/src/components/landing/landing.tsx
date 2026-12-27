@@ -198,8 +198,8 @@ function FinalCta() {
       <div className="max-w-xl">
         <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t("title")}</h2>
         <p className="mt-2 text-muted-foreground">{t("body")}</p>
-        <Link href="/about" className="mt-3 inline-flex items-center gap-1 text-[13px] text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
-          {t("accuracy")} <ArrowRight className="size-3.5" aria-hidden />
+        <Link href="/about" className="mt-3 inline-block text-[13px] text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
+          {t("accuracy")} <ArrowRight className="inline size-3.5 align-[-2px]" aria-hidden />
         </Link>
       </div>
       <div className="flex flex-wrap gap-3">

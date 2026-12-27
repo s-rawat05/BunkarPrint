@@ -90,7 +90,7 @@ export function SiteHeader() {
           <ThemePair className="hidden sm:inline-flex" />
         </div>
       </div>
-      <nav className="mx-auto mt-2 flex max-w-6xl gap-1 overflow-x-auto px-1 md:hidden" aria-label="Main (mobile)">
+      <nav className="mx-auto mt-2 flex max-w-6xl gap-1 overflow-x-auto px-1 pr-8 [mask-image:linear-gradient(to_right,#000_82%,transparent)] md:hidden" aria-label="Main (mobile)">
         <Suspense fallback={<NavLinks links={mobileLinks} variant="mobile" active={false} />}>
           <NavLinks links={mobileLinks} variant="mobile" />
         </Suspense>
