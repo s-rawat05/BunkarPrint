@@ -26,7 +26,8 @@ def _panel(img: np.ndarray) -> tuple[np.ndarray, float]:
 
 
 def match_visualization(query: np.ndarray, reference: np.ndarray, pts_q: np.ndarray, pts_r: np.ndarray,
-                        n_outliers: int, title: str = "", seed: int = 0) -> bytes:
+                        n_outliers: int, title: str = "", seed: int = 0,
+                        labels: tuple[str, str] = ("your photo", "registered")) -> bytes:
     """Side-by-side crops (query left, enrolled reference right) with green inlier lines."""
     a, sa = _panel(query)
     b, sb = _panel(reference)
@@ -51,8 +52,8 @@ def match_visualization(query: np.ndarray, reference: np.ndarray, pts_q: np.ndar
     cv2.putText(canvas, f"{n_outliers} outliers", (180, 30), font, 0.6, RED, 1, cv2.LINE_AA)
     if title:
         cv2.putText(canvas, title, (PANEL + GAP, 30), font, 0.55, INK, 1, cv2.LINE_AA)
-    cv2.putText(canvas, "your photo", (8, h + HEADER - 10), font, 0.5, (255, 255, 255), 1, cv2.LINE_AA)
-    cv2.putText(canvas, "registered", (PANEL + GAP + 8, h + HEADER - 10), font, 0.5, (255, 255, 255), 1, cv2.LINE_AA)
+    cv2.putText(canvas, labels[0], (8, h + HEADER - 10), font, 0.5, (255, 255, 255), 1, cv2.LINE_AA)
+    cv2.putText(canvas, labels[1], (PANEL + GAP + 8, h + HEADER - 10), font, 0.5, (255, 255, 255), 1, cv2.LINE_AA)
     return encode_png(canvas)
 
 
