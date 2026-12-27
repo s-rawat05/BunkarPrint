@@ -1,0 +1,47 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+.next/
+out/
+.turbo/
+*.tsbuildinfo
+next-env.d.ts
+.vercel/
+playwright-report/
+test-results/
+blob-report/
+
+# Data: real swatch photos stay on the team's machines
+data/swatches/*
+!data/swatches/.gitkeep
+!data/swatches/meta.example.csv
+
+# Local runtime state
+.localdata/
+services/api/.localdata/
+*.log
+.DS_Store
+
+# Third-party UI reference (kept locally only; not ours to redistribute)
+docs/inspo/*.mp4
+docs/inspo/*.jpg
+docs/inspo/*.png
