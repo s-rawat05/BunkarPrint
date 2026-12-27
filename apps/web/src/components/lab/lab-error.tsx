@@ -3,7 +3,7 @@
 import { Clock, RotateCcw, TriangleAlert, WifiOff } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-import { ApiError, errorMessage } from "@/lib/api";
+import { API_CONFIGURED, ApiError, errorMessage } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
 export type ErrorKind = "rate" | "offline" | "other";
@@ -18,9 +18,10 @@ export function errorKind(err: unknown): ErrorKind {
 export function LabError({ error, onRetry, className }: { error: unknown; onRetry?: () => void; className?: string }) {
   const t = useTranslations("lab.errors");
   const tc = useTranslations("common.actions");
+  const terr = useTranslations("common.errors");
   const kind = errorKind(error);
   const Icon = kind === "rate" ? Clock : kind === "offline" ? WifiOff : TriangleAlert;
-  const message = kind === "rate" ? t("rateLimited") : kind === "offline" ? t("offline") : errorMessage(error);
+  const message = kind === "rate" ? t("rateLimited") : kind === "offline" ? (API_CONFIGURED ? t("offline") : terr("notConnected")) : errorMessage(error);
   return (
     <div
       role="alert"

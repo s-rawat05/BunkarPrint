@@ -8,7 +8,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
 import { SampleBadge, StatusBadge, SyntheticBadge } from "@/components/bp/badges";
-import { api, ApiError, errorMessage } from "@/lib/api";
+import { api, API_CONFIGURED, ApiError, errorMessage } from "@/lib/api";
 import { formatDate, formatInt } from "@/lib/format";
 import type { PiecePublic } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -48,7 +48,7 @@ export function PieceView() {
     return (
       <ErrorCard
         title={t("loadError")}
-        message={state.offline ? tc("errors.offline") : state.message}
+        message={state.offline ? tc(API_CONFIGURED ? "errors.offline" : "errors.notConnected") : state.message}
         onRetry={() => {
           setState({ kind: "loading" });
           setNonce((n) => n + 1);

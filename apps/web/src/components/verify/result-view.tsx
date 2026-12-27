@@ -7,7 +7,7 @@ import { useParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState, type ReactNode } from "react";
 
-import { api, ApiError, errorMessage } from "@/lib/api";
+import { api, API_CONFIGURED, ApiError, errorMessage } from "@/lib/api";
 import { formatDateTime } from "@/lib/format";
 import type { VerifyResponse } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -63,7 +63,7 @@ export function ResultView() {
     return (
       <ErrorCard
         title={t("loadError")}
-        message={remote.offline ? tc("errors.offline") : remote.message}
+        message={remote.offline ? tc(API_CONFIGURED ? "errors.offline" : "errors.notConnected") : remote.message}
         onRetry={() => {
           setRemote({ kind: "loading" });
           setNonce((n) => n + 1);

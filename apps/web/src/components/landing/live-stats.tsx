@@ -5,13 +5,14 @@ import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
 import { CountUp } from "@/components/bp/count-up";
-import { api } from "@/lib/api";
+import { api, API_CONFIGURED } from "@/lib/api";
 import { formatInt, timeAgo } from "@/lib/format";
 import type { Stats } from "@/lib/types";
 
 /** Real counts from GET /stats — nothing here is typed by hand. */
 export function LiveStats() {
   const t = useTranslations("landing.stats");
+  const tc = useTranslations("common");
   const [stats, setStats] = useState<Stats | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -51,7 +52,7 @@ export function LiveStats() {
         </h2>
         {stats && <p className="text-[13px] text-muted-foreground">{t("updated", { time: timeAgo(stats.updated_at) })}</p>}
       </div>
-      {failed && !stats && <p className="mt-4 text-sm text-muted-foreground">{t("offline")}</p>}
+      {failed && !stats && <p className="mt-4 text-sm text-muted-foreground">{API_CONFIGURED ? t("offline") : tc("errors.notConnected")}</p>}
       {!stats && !failed && (
         <div className="mt-5 grid grid-cols-2 gap-4 md:grid-cols-4" aria-busy="true">
           {Array.from({ length: 4 }).map((_, i) => (

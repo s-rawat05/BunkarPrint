@@ -77,7 +77,8 @@
   "errors": {
     "generic": "Something went wrong.",
     "offline": "Can't reach the server. It may be waking up — try again in a few seconds.",
-    "notFound": "Not found"
+    "notFound": "Not found",
+    "notConnected": "The verification server isn't connected to this site yet. Please check back soon."
   },
   "footer": {
     "built": "Built for Hack Uttar Pradesh 2026 · ODOP & Cultural Heritage Tech",

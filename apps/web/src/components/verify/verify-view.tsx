@@ -8,7 +8,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 
 import { Input } from "@/components/ui/input";
-import { api, ApiError, errorMessage } from "@/lib/api";
+import { api, API_CONFIGURED, ApiError, errorMessage } from "@/lib/api";
 import type { VerifyResponse } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -82,7 +82,7 @@ export function VerifyView() {
 
   function describe(err: unknown): string {
     if (err instanceof ApiError) {
-      if (err.status === 0) return tc("errors.offline");
+      if (err.status === 0) return tc(API_CONFIGURED ? "errors.offline" : "errors.notConnected");
       if (err.status === 429) return t("errors.rateLimited");
       return localizeReason(err.message, locale, (k, v) => t(`reasons.${k}`, v), (k) => t.has(`reasons.${k}`));
     }
